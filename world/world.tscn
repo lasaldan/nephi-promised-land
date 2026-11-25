@@ -65,6 +65,8 @@
 [ext_resource type="PackedScene" uid="uid://ciwwy1a5wkgpx" path="res://characters/cast/ishmael_daughter_5/ishmael_daughter_5.tscn" id="76_daughter5"]
 [ext_resource type="PackedScene" path="res://world/props/bunk_bed.tscn" id="77_bunk"]
 [ext_resource type="PackedScene" path="res://world/props/bassinets.tscn" id="78_bassinets"]
+[ext_resource type="PackedScene" path="res://world/props/ship_lantern.tscn" id="79_lantern"]
+[ext_resource type="PackedScene" path="res://world/props/fire_stones.tscn" id="80_fire_stones"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_stairs"]
 size = Vector2(44, 15.024994)
@@ -72,6 +74,7 @@ size = Vector2(44, 15.024994)
 [node name="World" type="Node2D" unique_id=431482446]
 y_sort_enabled = true
 script = ExtResource("1_world")
+debug_start_chapter = "ship_dusk"
 
 [node name="GroundLayer" type="Node2D" parent="." unique_id=2141995684]
 visible = false
@@ -296,6 +299,9 @@ position = Vector2(384, 168)
 position = Vector2(82, 123)
 kind = 0
 
+[node name="FireStones" parent="Chapters/ShipAtSea/Ship/Lower" unique_id=1806464882 instance=ExtResource("80_fire_stones")]
+position = Vector2(82, 124)
+
 [node name="FruitBox2" parent="Chapters/ShipAtSea/Ship/Lower" unique_id=772560768 instance=ExtResource("50_vu62d")]
 position = Vector2(50, 133)
 kind = 1
@@ -347,7 +353,6 @@ collision_layer = 4
 collision_mask = 5
 
 [node name="Upper" type="Node2D" parent="Chapters/ShipAtSea/Ship" unique_id=1758937695]
-visible = false
 y_sort_enabled = true
 
 [node name="Deck" type="TileMapLayer" parent="Chapters/ShipAtSea/Ship/Upper" unique_id=615076428]
@@ -398,6 +403,17 @@ habit_walks_navigate = false
 
 [node name="Liahona" parent="Chapters/ShipAtSea/Ship/Upper" unique_id=1843920571 instance=ExtResource("63_liahona")]
 position = Vector2(501, 125)
+
+[node name="LanternBow" parent="Chapters/ShipAtSea/Ship/Upper" unique_id=1735002101 instance=ExtResource("79_lantern")]
+position = Vector2(-79, 123)
+
+[node name="LanternMast" parent="Chapters/ShipAtSea/Ship/Upper" unique_id=1735002102 instance=ExtResource("79_lantern")]
+position = Vector2(304, 130)
+flip = true
+
+[node name="LanternHelm" parent="Chapters/ShipAtSea/Ship/Upper" unique_id=1735002103 instance=ExtResource("79_lantern")]
+position = Vector2(563, 98)
+flip = true
 
 [node name="Zoram" parent="Chapters/ShipAtSea/Ship/Upper" unique_id=203694312 instance=ExtResource("35_zoram")]
 position = Vector2(232, 68)

@@ -37,7 +37,7 @@ const DISPLAY_NAMES := {
 	"ishmael_daughter_2": "Ishmael's Daughter",
 	"ishmael_daughter_3": "Ishmael's Daughter",
 	"ishmael_daughter_4": "Ishmael's Daughter",
-	"ishmael_daughter_5": "Ishmael's Daughter",
+	"ishmael_daughter_5": "Nephi's Wife",
 	"ishmael_son_1": "Ishmael's Son",
 	"ishmael_son_2": "Ishmael's Son",
 }

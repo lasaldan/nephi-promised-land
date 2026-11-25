@@ -631,8 +631,8 @@ func nightfall(seconds: float = 3.0) -> void:
 func daybreak(seconds: float = 3.0) -> void:
 	await world.day_night.go_to_hour(DayNight.MORNING, seconds)
 
-func setTimeOfDay(hour: float, seconds: float = 3.0) -> void:
-	await world.day_night.go_to_hour(hour, seconds)
+func setTimeOfDay(hour: float, seconds: float = 3.0, easing: Tween.EaseType = Tween.EASE_IN_OUT) -> void:
+	await world.day_night.go_to_hour(hour, seconds, easing)
 
 func startDayCycle(minutes_per_day: float) -> void:
 	world.day_night.start_cycle(minutes_per_day)

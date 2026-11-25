@@ -15,8 +15,9 @@ Bountiful (`../../nephi_builds_a_ship/nephi-builds-a-ship/ACTIVITIES.md`) has
 the full write-ups of its rope, saw and nail boards. They are good patterns,
 and some of them come back here reskinned.
 
-**Status:** Liahona steering (`steer`), the held prayer, and gold panning
-(`pan`) are built. Everything else is a decision, not code yet.
+**Status:** Liahona steering (`steer`), the held prayer, gold panning
+(`pan`) and the lamps at dusk are built. Everything else is a decision, not
+code yet.
 
 ---
 
@@ -51,7 +52,7 @@ They are in `board.config` before `reset()`.
 | Beat | Decision | Kind |
 |---|---|---|
 | Steer by the Liahona | **Built** (`steer`). See below. Played before the storm and again after it. | board |
-| Lamps at dusk | Nephi takes a lit candle or stick from the lamps below deck. Its light follows him, and Use near an upper-deck lamp lights it. | world quest |
+| Lamps at dusk | **Built** (`ship_dusk`). Nephi takes his fire stones off the honey crate below deck (`FireStones`, a `Collectable`), Use by each of the three upper-deck lanterns (`ShipLantern`) strikes a light with the forge's whoosh, and he sets the stones back on the crate. | world quest |
 | Tend Mother | Words of comfort: Nephi sits on the bed or the floor beside her and brings her things. No board. | world quest |
 | Prayer that calms the storm | **Built.** The existing pray button, held. See below. | tweak |
 | Tidy the deck after the storm | Find the fruit scattered about the ship, some hidden behind things so it is tricky to see, and put each into its correct bin. | world quest |

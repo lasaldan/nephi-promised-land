@@ -14,6 +14,10 @@ const TEXT := {
 	"quest_banana_for_mother": "Get Mother a banana from upstairs",
 	"quest_banana_to_mother": "Take the banana to Mother",
 	"quest_check_course": "Make sure the ship is on course",
+	"quest_get_fire_stones": "Get the fire stones from below deck",
+	"quest_return_fire_stones": "Put the fire stones back",
+	"quest_gather_at_bow": "Gather with the family at the bow",
+	"quest_speak_with_brothers": "Speak with Laman and Lemuel",
 }
 
 # Quests that count down, by the key a tap reads (which leaves the number
@@ -22,6 +26,7 @@ const TEXT := {
 #   world.setQuest("quest_more_ore", "", left)
 const COUNTED := {
 	# "quest_more_seeds": ["Collect %d more seed", "Collect %d more seeds"],
+	"quest_lamps_left": ["Light %d more upper lamp", "Light %d more upper lamps"],
 }
 
 # A key returns its words in the current language: the translation whose

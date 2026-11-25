@@ -4,23 +4,269 @@ msgstr ""
 "Language: es\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#. sheep in ~ talk_sheep
+#. narrator in ~ intro_jerusalem
 #: story/main.dialogue:8
+msgctxt "MANY_YEARS_AGO_MY_FAMILY_AND_A2D619"
+msgid "Many years ago, my family and I lived in Jerusalem. My father, a prophet of God, saw in a vision that Jerusalem would be destroyed."
+msgstr ""
+
+#. narrator in ~ intro_jerusalem
+#: story/main.dialogue:9
+msgctxt "WE_LEFT_OUR_HOME_AND_TRAVELED_1CC3F1"
+msgid "We left our home and traveled in the wilderness for many years."
+msgstr ""
+
+#. narrator in ~ intro_bountiful
+#: story/main.dialogue:13
+msgctxt "THE_LORD_LED_US_TO_A_LAND_22D35B"
+msgid "The Lord led us to a land which we called Bountiful, as it had much fruit and honey and was along the seashore."
+msgstr ""
+
+#. narrator in ~ intro_bountiful
+#: story/main.dialogue:14
+msgctxt "THERE_I_AND_MY_FAMILY_BUILT_A_8539F9"
+msgid "There I and my family built a ship and loaded it with enough provisions to cross the sea."
+msgstr ""
+
+#. sheep in ~ talk_sheep
+#: story/main.dialogue:18
 msgctxt "BAA_AA_AA_I_THE_SHEEP_KEEPS_CH_495A30"
 msgid "Baa-aa-aa! [i](The sheep keeps chewing and stares at you.)[/i]"
 msgstr "¡Beee-ee-ee! [i](La oveja sigue masticando y se te queda mirando.)[/i]"
 
 #. chicken in ~ talk_chicken
-#: story/main.dialogue:12
+#: story/main.dialogue:22
 msgctxt "BAWK_BAWK_BAWK_BAWK_I_SHE_SEEM_1B9313"
 msgid "Bawk! Bawk, bawk... BAWK! [i](She seems to have a lot to say.)[/i]"
 msgstr "¡Coc! Coc, coc... ¡COCOCÓ! [i](Parece que tiene mucho que decir.)[/i]"
 
 #. goat in ~ talk_goat
-#: story/main.dialogue:16
+#: story/main.dialogue:26
 msgctxt "MAAA_I_THE_GOAT_TRIES_TO_NIBBL_57AA79"
 msgid "Maaa! [i](The goat tries to nibble your sleeve.)[/i]"
 msgstr "¡Meee! [i](La cabra intenta mordisquearte la manga.)[/i]"
+
+#. nephi in ~ ship_at_sea_opening
+#: story/main.dialogue:30
+msgctxt "THE_LAND_BOUNTIFUL_WAS_SO_BEAU_ACF98C"
+msgid "The land Bountiful was so beautiful. It was hard to leave, but now we are on our way to the promised land."
+msgstr ""
+
+#. nephi in ~ ship_at_sea_opening
+#: story/main.dialogue:31
+msgctxt "I_LL_GO_CHECK_ON_SAM_AND_SEE_H_A85AC8"
+msgid "I'll go check on Sam and see how the ship is working."
+msgstr ""
+
+#. sam in ~ sam_at_helm
+#: story/main.dialogue:35
+msgctxt "THIS_IS_A_GREAT_SHIP_NEPHI_IT_AF6550"
+msgid "This is a great ship, Nephi. It's working very well. And the Liahona is pointing straight ahead."
+msgstr ""
+
+#. nephi in ~ sam_at_helm
+#: story/main.dialogue:36
+msgctxt "GOOD_JOB_SAM_I_M_GOING_TO_GO_C_6EA4EC"
+msgid "Good job, Sam. I'm going to go check on the others below, and the animals, and see if everything is right."
+msgstr ""
+
+#. liahona in ~ artifact_liahona
+#: story/main.dialogue:40
+msgctxt "THIS_IS_THE_LIAHONA_WHICH_MY_F_4DDD41"
+msgid "This is the Liahona. My father found it outside his tent one morning. It shows us where to go."
+msgstr ""
+
+#. liahona in ~ artifact_liahona
+#: story/main.dialogue:41
+msgctxt "THE_POINTERS_ONLY_WORK_WHEN_WE_BDB7C1"
+msgid "The pointers only work when we have faith and obey the Lord. Sometimes new writing appears on it to teach us his ways."
+msgstr ""
+
+#. nephi in ~ animals_settled
+#: story/main.dialogue:45
+msgctxt "THE_ANIMALS_LOOK_LIKE_THEY_RE_0AD456"
+msgid "The animals look like they're settled."
+msgstr ""
+
+#. sariah in ~ animals_settled
+#: story/main.dialogue:46
+msgctxt "NEPHI_WOULD_YOU_PLEASE_BRING_M_08EF04"
+msgid "Nephi, would you please bring me a banana to eat? I don't know if I can make it up the stairs with the boat moving."
+msgstr ""
+
+#. nephi in ~ animals_settled
+#: story/main.dialogue:47
+msgctxt "OF_COURSE_MOTHER_EE2C3B"
+msgid "Of course, Mother."
+msgstr ""
+
+#. sariah in ~ sariah_banana
+#: story/main.dialogue:51
+msgctxt "THANK_YOU_NEPHI_YOU_ARE_ALWAYS_6CA9EF"
+msgid "Thank you, Nephi. You are always so thoughtful."
+msgstr ""
+
+#. sariah in ~ sariah_banana
+#: story/main.dialogue:52
+msgctxt "I_AM_EXCITED_TO_SEE_THE_PROMIS_5FF94A"
+msgid "I am excited to see the promised land. But I worry about this long voyage. I am getting old, and the sea is hard on me."
+msgstr ""
+
+#. nephi in ~ sariah_banana
+#: story/main.dialogue:53
+msgctxt "I_TRUST_THE_LORD_WILL_CARRY_US_622467"
+msgid "I trust the Lord will carry us there safely, Mother. He has led us this far."
+msgstr ""
+
+#. nephi in ~ sariah_banana
+#: story/main.dialogue:54
+msgctxt "I_LL_GO_MAKE_SURE_THE_SHIP_IS_432776"
+msgid "I'll go make sure the ship is still on course."
+msgstr ""
+
+#. sam in ~ sam_off_course
+#: story/main.dialogue:58
+msgctxt "WE_RE_VEERING_A_BIT_OFF_COURSE_2EB95C"
+msgid "We're veering a bit off course. Let's get this ship pointed straight to the promised land."
+msgstr ""
+
+#. nephi in ~ dusk_doing_great
+#: story/main.dialogue:62
+msgctxt "YOU_RE_DOING_GREAT_SAM_YOU_VE_FFB8B7"
+msgid "You're doing great, Sam. You've been steering most of the day. When you get tired let us know. We'll all take turns steering."
+msgstr ""
+
+#. sam in ~ dusk_light_lamps
+#: story/main.dialogue:66
+msgctxt "THE_SUN_IS_SETTING_IT_WILL_BE_1C5EE8"
+msgid "The sun is setting. It will be getting dark soon. Would you light the three lamps up here?"
+msgstr ""
+
+#. nephi in ~ dusk_light_lamps
+#: story/main.dialogue:67
+msgctxt "GOOD_IDEA_I_LL_LIGHT_THE_LAMPS_2A2855"
+msgid "Good idea. I'll light the lamps."
+msgstr ""
+
+#. lehi in ~ dusk_gather
+#: story/main.dialogue:71
+msgctxt "LET_S_ALL_GATHER_UPSTAIRS_41D70D"
+msgid "Let's all gather upstairs."
+msgstr ""
+
+#. lehi in ~ dusk_family_prayer
+#: story/main.dialogue:75
+msgctxt "MY_DEAR_FAMILY_THIS_SHIP_IS_OU_4D87DB"
+msgid "My dear family, this ship is our home for the coming months as we cross the sea. We must rely on the Lord to keep us safe."
+msgstr ""
+
+#. lehi in ~ dusk_family_prayer
+#: story/main.dialogue:76
+msgctxt "PLEASE_TREAT_EACH_OTHER_KINDLY_321DA0"
+msgid "Please treat each other kindly and keep the commandments and we will make it to the Promised Land where we can live in peace."
+msgstr ""
+
+#. lehi in ~ dusk_family_prayer
+#: story/main.dialogue:77
+msgctxt "SAM_WILL_YOU_PLEASE_PRAY_FOR_U_E8D349"
+msgid "Sam, will you please pray for us?"
+msgstr ""
+
+#. sam in ~ dusk_family_prayer
+#: story/main.dialogue:78
+msgctxt "YES_FATHER_24E7FB"
+msgid "Yes, Father."
+msgstr ""
+
+#. sam in ~ merriment_sam_asks
+#: story/main.dialogue:82
+msgctxt "LAMAN_LEMUEL_CAN_YOU_PLEASE_BE_8B2672"
+msgid "Laman, Lemuel. Can you please be quieter? The babies can't sleep with the noise."
+msgstr ""
+
+#. laman in ~ merriment_sam_asks
+#: story/main.dialogue:83
+msgctxt "GO_BACK_DOWNSTAIRS_SAM_MAYBE_I_F59844"
+msgid "Go back downstairs, Sam. Maybe it's you walking around that's keeping them awake!"
+msgstr ""
+
+#. lemuel in ~ merriment_sam_asks
+#: story/main.dialogue:84
+msgctxt "YEAH_GO_BACK_TO_BED_BROTHER_65F9A9"
+msgid "Yeah, go back to bed, brother."
+msgstr ""
+
+#. ishmael_daughter_5 in ~ bound_wife_asks
+#: story/main.dialogue:88
+msgctxt "NEPHI_IT_S_HARD_FOR_US_TO_GET_B70D27"
+msgid "Nephi, it's hard for us to get the babies to sleep with the dancing and singing. Can you do something?"
+msgstr ""
+
+#. nephi in ~ bound_wife_asks
+#: story/main.dialogue:89
+msgctxt "I_DON_T_KNOW_IF_THEY_WILL_LIST_A7D4B3"
+msgid "I don't know if they will listen to me, but I'll go try."
+msgstr ""
+
+#. nephi in ~ bound_nephi_pleads
+#: story/main.dialogue:93
+msgctxt "BROTHERS_I_WORRY_THAT_YOU_HAVE_2DFF69"
+msgid "Brothers, I worry that you have forgotten the power of the Lord that has been leading us for years."
+msgstr ""
+
+#. nephi in ~ bound_nephi_pleads
+#: story/main.dialogue:94
+msgctxt "PLEASE_HEED_OUR_FATHER_S_WORDS_9372EA"
+msgid "Please heed our father's words and be kind to the others on the ship. I worry the Lord will smite us if you continue this rudeness."
+msgstr ""
+
+#. laman in ~ bound_laman_refuses
+#: story/main.dialogue:98
+msgctxt "YOU_ARE_ALWAYS_TRYING_TO_BE_A_72087A"
+msgid "You are always trying to be a leader over us. We worked hard on this ship, and now we're having some fun. Leave us alone."
+msgstr ""
+
+#. nephi in ~ bound_laman_refuses
+#: story/main.dialogue:99
+msgctxt "BROTHERS_PLEASE_KEEP_THE_COMMA_D990AD"
+msgid "Brothers, please. Keep the commandments of God and cease this rudeness. Otherwise we may all drown!"
+msgstr ""
+
+#. laman in ~ bound_laman_refuses
+#: story/main.dialogue:100
+msgctxt "YOU_RE_NOT_GOING_TO_BE_A_RULER_25861C"
+msgid "You're not going to be a ruler over us. Lemuel, grab those ropes."
+msgstr ""
+
+#. ishmael_son_1 in ~ bound_liahona_stops
+#: story/main.dialogue:104
+msgctxt "LAMAN_LEMUEL_THE_LIAHONA_ISN_T_960770"
+msgid "Laman, Lemuel! The Liahona isn't working! It isn't pointing the way to go any more!"
+msgstr ""
+
+#. laman in ~ bound_at_helm
+#: story/main.dialogue:108
+msgctxt "JUST_KEEP_THE_SHIP_POINTED_STR_096B39"
+msgid "Just keep the ship pointed straight, we'll make it."
+msgstr ""
+
+#. lemuel in ~ bound_at_helm
+#: story/main.dialogue:109
+msgctxt "ARE_YOU_SURE_THE_WIND_CAN_BLOW_DDDB10"
+msgid "Are you sure? The wind can blow us off course."
+msgstr ""
+
+#. laman in ~ bound_at_helm
+#: story/main.dialogue:110
+msgctxt "I_M_IN_CHARGE_NOW_KEEP_THE_SHI_8E36FC"
+msgid "I'm in charge now. Keep the ship going straight."
+msgstr ""
+
+#. the name over narrator's lines
+#: characters/cast.gd
+msgctxt "dialogue"
+msgid "Narrator"
+msgstr ""
 
 #. the name over sheep's lines
 #: characters/cast.gd
@@ -39,6 +285,170 @@ msgstr "Gallina"
 msgctxt "dialogue"
 msgid "Goat"
 msgstr "Cabra"
+
+#. the name over nephi's lines
+#: characters/cast.gd
+msgctxt "dialogue"
+msgid "Nephi"
+msgstr ""
+
+#. the name over sam's lines
+#: characters/cast.gd
+msgctxt "dialogue"
+msgid "Sam"
+msgstr ""
+
+#. the name over sariah's lines
+#: characters/cast.gd
+msgctxt "dialogue"
+msgid "Sariah"
+msgstr ""
+
+#. the name over lehi's lines
+#: characters/cast.gd
+msgctxt "dialogue"
+msgid "Lehi"
+msgstr ""
+
+#. the name over laman's lines
+#: characters/cast.gd
+msgctxt "dialogue"
+msgid "Laman"
+msgstr ""
+
+#. the name over lemuel's lines
+#: characters/cast.gd
+msgctxt "dialogue"
+msgid "Lemuel"
+msgstr ""
+
+#. the name over ishmael_daughter_5's lines
+#: characters/cast.gd
+msgctxt "dialogue"
+msgid "Nephi's Wife"
+msgstr ""
+
+#. the name over ishmael_son_1's lines
+#: characters/cast.gd
+msgctxt "dialogue"
+msgid "Ishmael's Son"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:12
+msgctxt "quest_check_on_sam"
+msgid "Check on Sam at the helm"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:13
+msgctxt "quest_check_animals"
+msgid "Check on the animals below deck"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:14
+msgctxt "quest_banana_for_mother"
+msgid "Get Mother a banana from upstairs"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:15
+msgctxt "quest_banana_to_mother"
+msgid "Take the banana to Mother"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:16
+msgctxt "quest_check_course"
+msgid "Make sure the ship is on course"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:17
+msgctxt "quest_get_fire_stones"
+msgid "Get the fire stones from below deck"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:18
+msgctxt "quest_return_fire_stones"
+msgid "Put the fire stones back"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:19
+msgctxt "quest_gather_at_bow"
+msgid "Gather with the family at the bow"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:20
+msgctxt "quest_speak_with_brothers"
+msgid "Speak with Laman and Lemuel"
+msgstr ""
+
+#. %d is how many are left
+#: story/text/quests.gd:29
+msgctxt "quest_lamps_left"
+msgid "Light %d more upper lamp"
+msgid_plural "Light %d more upper lamps"
+msgstr[0] ""
+msgstr[1] ""
+
+#. verse: use the official translation of the Book of Mormon; [right][i]...[/i][/right] is the reference
+#: story/text/scriptures.gd:7
+msgctxt "1_nephi_18_8"
+msgid "And it came to pass after we had all gone down into the ship, ... we did put forth into the sea and were driven forth before the wind towards the promised land.\n\n[right][i]1 Nephi 18:8[/i][/right]"
+msgstr ""
+
+#. verse: use the official translation of the Book of Mormon; [right][i]...[/i][/right] is the reference
+#: story/text/scriptures.gd:8
+msgctxt "1_nephi_18_9"
+msgid "And after we had been driven forth before the wind for the space of many days, behold, my brethren and the sons of Ishmael and also their wives began to make themselves merry, insomuch that they began to dance, and to sing, and to speak with much rudeness,\n\n[right][i]1 Nephi 18:9[/i][/right]"
+msgstr ""
+
+#. verse: use the official translation of the Book of Mormon; [right][i]...[/i][/right] is the reference
+#: story/text/scriptures.gd:9
+msgctxt "1_nephi_18_9_rudeness"
+msgid "yea, even that they did forget by what power they had been brought thither; yea, they were lifted up unto exceeding rudeness.\n\n[right][i]1 Nephi 18:9[/i][/right]"
+msgstr ""
+
+#. verse: use the official translation of the Book of Mormon; [right][i]...[/i][/right] is the reference
+#: story/text/scriptures.gd:10
+msgctxt "1_nephi_18_10"
+msgid "And I, Nephi, began to fear exceedingly lest the Lord should be angry with us, and smite us because of our iniquity, that we should be swallowed up in the depths of the sea;\n\n[right][i]1 Nephi 18:10[/i][/right]"
+msgstr ""
+
+#. verse: use the official translation of the Book of Mormon; [right][i]...[/i][/right] is the reference
+#: story/text/scriptures.gd:11
+msgctxt "1_nephi_18_11"
+msgid "And it came to pass that Laman and Lemuel did take me and bind me with cords, and they did treat me with much harshness;\n\n[right][i]1 Nephi 18:11[/i][/right]"
+msgstr ""
+
+#. verse: use the official translation of the Book of Mormon; [right][i]...[/i][/right] is the reference
+#: story/text/scriptures.gd:12
+msgctxt "1_nephi_18_12"
+msgid "And it came to pass that after they had bound me insomuch that I could not move, the compass, which had been prepared of the Lord, did cease to work.\n\n[right][i]1 Nephi 18:12[/i][/right]"
+msgstr ""
+
+#. verse: use the official translation of the Book of Mormon; [right][i]...[/i][/right] is the reference
+#: story/text/scriptures.gd:13
+msgctxt "1_nephi_18_13"
+msgid "Wherefore, they knew not whither they should steer the ship,\n\n[right][i]1 Nephi 18:13[/i][/right]"
+msgstr ""
+
+#. verse: use the official translation of the Book of Mormon; [right][i]...[/i][/right] is the reference
+#: story/text/scriptures.gd:14
+msgctxt "1_nephi_18_13_storm"
+msgid "insomuch that there arose a great storm, yea, a great and terrible tempest, and we were driven back upon the waters for the space of three days;\n\n[right][i]1 Nephi 18:13[/i][/right]"
+msgstr ""
+
+#. caption on black
+#: story/text/captions.gd:9
+msgctxt "many_sleepless_nights_later"
+msgid "Many days and sleepless nights later..."
+msgstr ""
 
 #. Nephi in the controls tour
 #: story/text/tour_lines.gd:10
@@ -154,6 +564,11 @@ msgctxt "achievement"
 msgid "Reach out to a wild bunny."
 msgstr "Acércate a un conejo silvestre."
 
+#: story/artifacts.gd:23
+msgctxt "artifact"
+msgid "The Liahona"
+msgstr ""
+
 #: menus/credits.gd
 msgctxt "credits"
 msgid "[font_size=22]Character Sprites[/font_size]\nUniversal LPC Spritesheet Character Generator\nby many Liberated Pixel Cup artists.\nEvery one is named under Credits\non the main menu."
@@ -228,7 +643,7 @@ msgctxt "credits"
 msgid "Thank you for playing."
 msgstr "Gracias por jugar."
 
-#: menus/main_menu.gd:165 ui/pause_menu.gd:137
+#: menus/main_menu.gd:165 ui/pause_menu.gd:158
 msgid "Save %d"
 msgstr "Partida %d"
 
@@ -236,11 +651,11 @@ msgstr "Partida %d"
 msgid "%s: %d/%d"
 msgstr "%s: %d/%d"
 
-#: ui/pause_menu.gd:68 ui/pause_menu.gd:95
+#: ui/pause_menu.gd:75 ui/pause_menu.gd:116
 msgid "Clear %d"
 msgstr "Borrar %d"
 
-#: ui/pause_menu.gd:97 ui/pause_menu.gd:167
+#: ui/pause_menu.gd:118 ui/pause_menu.gd:188
 msgid "Erase save %d?"
 msgstr "¿Borrar la partida %d?"
 
@@ -316,15 +731,15 @@ msgstr "Narrador"
 msgid "Full screen"
 msgstr "Pantalla completa"
 
-#: ui/pause_menu.tscn
+#: ui/pause_menu.tscn:170
 msgid "Reduce flashing"
 msgstr "Reducir destellos"
 
-#: ui/pause_menu.tscn:170
+#: ui/pause_menu.tscn:182
 msgid "Language"
 msgstr "Idioma"
 
-#: ui/pause_menu.tscn
+#: ui/pause_menu.tscn:197
 msgid "Difficulty"
 msgstr "Dificultad"
 
@@ -336,47 +751,47 @@ msgstr "Normal"
 msgid "Hard"
 msgstr "Difícil"
 
-#: ui/pause_menu.tscn:193 ui/save_slot.tscn:66
+#: ui/pause_menu.tscn:219 ui/save_slot.tscn:66
 msgid "See achievements"
 msgstr "Ver logros"
 
-#: ui/pause_menu.tscn:201
+#: ui/pause_menu.tscn:227
 msgid "Show how the controls work"
 msgstr "Muestra cómo funcionan los controles"
 
-#: ui/pause_menu.tscn:202
+#: ui/pause_menu.tscn:228
 msgid "Tutorial"
 msgstr "Tutorial"
 
-#: ui/pause_menu.tscn:208 ui/pause_menu.tscn:265
+#: ui/pause_menu.tscn:234 ui/pause_menu.tscn:291
 msgid "Main menu"
 msgstr "Menú principal"
 
-#: ui/pause_menu.tscn:214 ui/pause_menu.gd
+#: ui/pause_menu.tscn:240 ui/pause_menu.gd
 msgid "Resume"
 msgstr "Continuar"
 
-#: ui/pause_menu.tscn:241
+#: ui/pause_menu.tscn:267
 msgid "Back to the main menu?"
 msgstr "¿Volver al menú principal?"
 
-#: ui/pause_menu.tscn:246
+#: ui/pause_menu.tscn:272
 msgid "Next time you'll start from the beginning of this chapter."
 msgstr "La próxima vez empezarás desde el principio de este capítulo."
 
-#: ui/pause_menu.tscn:259
+#: ui/pause_menu.tscn:285
 msgid "Keep playing"
 msgstr "Seguir jugando"
 
-#: ui/pause_menu.tscn:298
+#: ui/pause_menu.tscn:324
 msgid "This can't be undone."
 msgstr "No se puede deshacer."
 
-#: ui/pause_menu.tscn:311
+#: ui/pause_menu.tscn:337
 msgid "Keep it"
 msgstr "Conservarla"
 
-#: ui/pause_menu.tscn:318
+#: ui/pause_menu.tscn:344
 msgid "Erase"
 msgstr "Borrar"
 

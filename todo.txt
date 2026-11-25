@@ -3,3 +3,16 @@ Rotate ship slower when it first goes off course, maybe half as fast, with an ea
 Fix z-index when ship is rotated on: stairs, blankets, animal fence, south bow railing, south rope raise, mast when close, upper deck railing
 Have water move the opposite direction the ship is facing
 Add froth behind ship?
+Keep kids from bottom of stairs. 
+Make Nephi be able to push stationary npcs if standing?
+Make more deck space if possible for passing Laman and Lemuel, or change pattern so they don't block path
+Laman gets stuck on the railing when pushing nephi 
+Push Nephi closer to mast 
+Laman walks into the liahona and keeps walking in place
+Ship rocks off course too much. Should be less rotated, but more sinoidal
+Remove fade out between speaking with sams
+Kids don't need praying pose 
+Fade out music before dancing scene 
+Only use dance frames with clothing on
+Slower dance cycle, 50%? 
+Nobody sits on bed north of stairs, otherwise path blocked

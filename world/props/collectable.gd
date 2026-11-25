@@ -78,6 +78,23 @@ func take() -> void:
 func is_collected() -> bool:
 	return _collected
 
+# Back where it was, shown and solid again, as if never taken (TAKE only): the
+# fire stones Nephi sets back on their crate (ship_dusk). The chapter takes
+# it out of the pack.
+func put_back() -> void:
+	if not _collected or mode != Mode.TAKE:
+		return
+	_collected = false
+	StoryState.set_flag(flag(self), false)
+	visible = true
+	var body := get_node_or_null("Body") as CollisionObject2D
+	if body:
+		body.set_deferred("process_mode", Node.PROCESS_MODE_INHERIT)
+		for shape in body.get_children():
+			if shape is CollisionShape2D or shape is CollisionPolygon2D:
+				shape.set_deferred("disabled", false)
+		WorldNavigation.rebuild_soon(self)
+
 static func flag(pickup: Node) -> String:
 	return "collected_" + pickup.name
 

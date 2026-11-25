@@ -6,6 +6,7 @@ class_name Captions
 # Keep each entry on one line so tools/voice/build_manifest.py can read it.
 const TEXT := {
 	# "many_days_later": "Many days later...",
+	"many_sleepless_nights_later": "Many days and sleepless nights later...",
 }
 
 # A key returns its text in the current language: the translation whose

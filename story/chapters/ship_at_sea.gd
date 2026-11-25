@@ -1,4 +1,4 @@
-extends StoryChapter
+extends ShipChapter
 
 # Out on the sea, the morning after the title. Nephi starts on the upper deck,
 # free to walk the ship. Its Set is Chapters/ShipAtSea: the ship, the sea, and
@@ -9,9 +9,8 @@ extends StoryChapter
 # on the others and the animals. At the pen, Sariah, resting in her bunk,
 # asks for a banana; Nephi fetches one from the crate upstairs and brings it
 # down. While he talks with her the ship drifts off course, and back at the
-# helm Sam hands him the wheel to steer by the Liahona. Held for now after
-# that: the rest of the opening scene in STORY_SCRIPT.txt (lighting the lamps
-# at dusk, Lehi's family prayer) goes on from there.
+# helm Sam hands him the wheel to steer by the Liahona. Then Sam takes the
+# wheel back, and the day goes by on black into ship_dusk.
 
 const NEPHI_START := Vector2(3.5, 3.6)
 
@@ -62,8 +61,12 @@ const KIDS_WANDER := {
 	"Joseph": 6.0,
 }
 
-# How close Nephi walks up to Sam for their talk to start, in tiles.
-const SAM_REACH := 1.5
+# Where on the raised stern Nephi must stand for a talk with Sam to start
+# (Ship/Upper, in pixels): beside him, above or below him, on his side of the
+# wheel. Not a circle round him, which reached past the wheel onto the stern
+# steps. Keeping Nephi on Sam's side also leaves nothing between him and the
+# helm when he takes the wheel.
+const SAM_AREA := Rect2(508, 52, 56, 96)
 
 # The animal pen in the hold (Ship/Lower), in tiles: about the middle of the
 # chickens, goats and sheep, and how near Nephi must come on the lower deck.
@@ -72,8 +75,10 @@ const PEN_CENTER := Vector2(16.2, 6.1)
 const PEN_REACH := 2.5
 
 # Sariah in her bunk below (Ship/Lower/SleepingSariah), awake for this
-# chapter, and how near Nephi must come to hand her the banana.
-const SARIAH_REACH := 1.75
+# chapter, and where Nephi must stand to hand her the banana (the Ship's
+# pixels): right up at her berth, in front of her bunk (BunkNorth5, x 384 to
+# 448, front edge at y 112), not in front of the next bunk or the bassinets.
+const SARIAH_AREA := Rect2(388, 108, 48, 22)
 
 # The banana crate upstairs (Ship/Upper/BananaBox, a FruitPickup in PICK
 # mode, so the crate stays). It is offered only during that quest.
@@ -104,7 +109,7 @@ func _init() -> void:
 	id = "ship_at_sea"
 	title = "Ship at Sea"
 	starts_after = "intro"
-	ends_on = END_ON_HOLD
+	ends_on = END_ON_CUTSCENE
 
 func setup(w):
 	super(w)
@@ -130,7 +135,7 @@ func play():
 	_wander_after_hold()
 
 	var sam := _upper().get_node("Sam") as Npc
-	await _waitForPlayerOnDeck(ShipStairs.Deck.UPPER, sam.get_global_position, SAM_REACH)
+	await waitForPlayerInArea(ShipStairs.Deck.UPPER, SAM_AREA)
 	disablePlayerControls()
 	faceEachOther(getPlayer(), sam)
 	await show_dialogue("sam_at_helm")
@@ -139,8 +144,8 @@ func play():
 	world.setQuest("quest_check_animals")
 	enablePlayerControls()
 
-	var lower := _lower()
-	await _waitForPlayerOnDeck(ShipStairs.Deck.LOWER, func() -> Vector2: return lower.to_global(PEN_CENTER * 32.0), PEN_REACH)
+	var hold_deck := _lower()
+	await waitForPlayerOnDeck(ShipStairs.Deck.LOWER, func() -> Vector2: return hold_deck.to_global(PEN_CENTER * 32.0), PEN_REACH)
 	disablePlayerControls()
 	await show_dialogue("animals_settled")
 
@@ -157,11 +162,10 @@ func play():
 
 	# And back down to her.
 	world.setQuest("quest_banana_to_mother")
-	var sariah := _sariah()
-	await _waitForPlayerOnDeck(ShipStairs.Deck.LOWER, sariah.get_global_position, SARIAH_REACH)
+	await waitForPlayerInArea(ShipStairs.Deck.LOWER, SARIAH_AREA)
 	disablePlayerControls()
-	# Only Nephi turns: she stays lying in her bunk.
-	faceToward(getPlayer(), sariah)
+	# Only Nephi turns, to the bunk: she stays lying in it.
+	getPlayer().facing = "up"
 	emptyBackpack()
 	# Not awaited: the ship drifts while they talk and he goes back up.
 	setShipHeading(DRIFT_DEGREES, DRIFT_SECONDS)
@@ -170,7 +174,7 @@ func play():
 
 	world.setQuest("quest_check_course")
 	enablePlayerControls()
-	await _waitForPlayerOnDeck(ShipStairs.Deck.UPPER, sam.get_global_position, SAM_REACH)
+	await waitForPlayerInArea(ShipStairs.Deck.UPPER, SAM_AREA)
 	disablePlayerControls()
 	faceEachOther(getPlayer(), sam)
 	await show_dialogue("sam_off_course")
@@ -184,40 +188,29 @@ func play():
 	# the pixel art crisp. Not awaited: it eases round as he steps back.
 	setShipHeading(0.0, SQUARE_UP_SECONDS)
 
-	# Nephi steps back and is free again while Sam returns to the helm.
+	# Nephi steps back while Sam returns to the helm, and the rest of the day
+	# goes by on black.
 	await walkPlayerTo(_upper().to_global(NEPHI_AFTER_STEERING) / 32.0, "up")
-	enablePlayerControls()
 	await walkTo(sam, HELM_SPOT / 32.0)
 	sam.release()
-	# Next: dusk, the lamps, and Lehi's family prayer.
-
-# Like waitForPlayerNear, but only on the given deck: the hold is under the
-# upper deck's tiles, so standing above or below the spot does not count.
-# where gives the spot in world pixels, read each frame since the ship sways
-# and sails. Prayer for guidance points to it meanwhile.
-func _waitForPlayerOnDeck(deck: ShipStairs.Deck, where: Callable, tiles: float) -> void:
-	var player := getPlayer()
-	var reach := tiles * 32.0
-	var guidance := setGuidance(where)
-	while player.deck != deck or player.global_position.distance_to(where.call()) > reach:
-		await nextFrame()
-	clearGuidance(guidance)
+	await delay(1.5)
+	await fade_out_and_hold()
 
 func _lower() -> Node2D:
 	return world.get_node("Chapters/ShipAtSea/Ship/Lower")
 
 # BUNK_SITTERS onto their bunk's edge, FLOOR_SITTERS out of bed onto the floor.
 func _sit_people_up() -> void:
-	var lower := _lower()
-	for person in BUNK_SITTERS:
-		var npc := lower.get_node(person) as Npc
-		(lower.get_node(BUNK_SITTERS[person]) as BunkBed).sit_on_edge(npc)
-	for person in FLOOR_SITTERS:
-		var npc := lower.get_node(person) as Npc
-		var plan: Dictionary = FLOOR_SITTERS[person]
+	var hold_deck := _lower()
+	for sitter in BUNK_SITTERS:
+		var npc := hold_deck.get_node(sitter) as Npc
+		(hold_deck.get_node(BUNK_SITTERS[sitter]) as BunkBed).sit_on_edge(npc)
+	for sitter in FLOOR_SITTERS:
+		var npc := hold_deck.get_node(sitter) as Npc
+		var plan: Dictionary = FLOOR_SITTERS[sitter]
 		# Out of the bunk first, or it would see them sit up and put them
 		# at its exit.
-		(lower.get_node(plan.bunk) as BunkBed).let_out(npc)
+		(hold_deck.get_node(plan.bunk) as BunkBed).let_out(npc)
 		npc.position = plan.spot
 		npc.sit_on_floor(plan.facing)
 
@@ -227,19 +220,18 @@ func _sariah() -> Npc:
 func _upper() -> Node:
 	return world.get_node("Chapters/ShipAtSea/Ship/Upper")
 
-# A held chapter is let go once play() returns, so nothing here can await
-# past that: the timer calls straight into each person instead. Pausing
-# (the menu) pauses it too.
+# Not awaited, so the story goes on while they hold: the timer calls straight
+# into each person instead. Pausing (the menu) pauses it too.
 func _wander_after_hold() -> void:
-	var upper := _upper()
+	var deck := _upper()
 	var tree: SceneTree = world.get_tree()
-	for person in DECK_WANDER:
-		var npc := upper.get_node_or_null(person) as Npc
+	for wanderer in DECK_WANDER:
+		var npc := deck.get_node_or_null(wanderer) as Npc
 		if npc == null:
 			continue
-		var plan: Dictionary = DECK_WANDER[person]
+		var plan: Dictionary = DECK_WANDER[wanderer]
 		var timer: SceneTreeTimer = tree.create_timer(plan.hold, false)
 		timer.timeout.connect(npc.set.bind("facing", ""))
 		timer.timeout.connect(npc.set_habit.bind(Meander.new(plan.radius)))
-		if person in LOOK_OUT:
+		if wanderer in LOOK_OUT:
 			tree.create_timer(TALK_SECONDS, false).timeout.connect(npc.set.bind("facing", "up"))

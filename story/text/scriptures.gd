@@ -5,6 +5,13 @@ class_name Scriptures
 # Values are BBCode, so [i]...[/i] and [center]...[/center] work.
 const TEXT := {
 	"1_nephi_18_8": "And it came to pass after we had all gone down into the ship, ... we did put forth into the sea and were driven forth before the wind towards the promised land.\n\n[right][i]1 Nephi 18:8[/i][/right]",
+	"1_nephi_18_9": "And after we had been driven forth before the wind for the space of many days, behold, my brethren and the sons of Ishmael and also their wives began to make themselves merry, insomuch that they began to dance, and to sing, and to speak with much rudeness,\n\n[right][i]1 Nephi 18:9[/i][/right]",
+	"1_nephi_18_9_rudeness": "yea, even that they did forget by what power they had been brought thither; yea, they were lifted up unto exceeding rudeness.\n\n[right][i]1 Nephi 18:9[/i][/right]",
+	"1_nephi_18_10": "And I, Nephi, began to fear exceedingly lest the Lord should be angry with us, and smite us because of our iniquity, that we should be swallowed up in the depths of the sea;\n\n[right][i]1 Nephi 18:10[/i][/right]",
+	"1_nephi_18_11": "And it came to pass that Laman and Lemuel did take me and bind me with cords, and they did treat me with much harshness;\n\n[right][i]1 Nephi 18:11[/i][/right]",
+	"1_nephi_18_12": "And it came to pass that after they had bound me insomuch that I could not move, the compass, which had been prepared of the Lord, did cease to work.\n\n[right][i]1 Nephi 18:12[/i][/right]",
+	"1_nephi_18_13": "Wherefore, they knew not whither they should steer the ship,\n\n[right][i]1 Nephi 18:13[/i][/right]",
+	"1_nephi_18_13_storm": "insomuch that there arose a great storm, yea, a great and terrible tempest, and we were driven back upon the waters for the space of three days;\n\n[right][i]1 Nephi 18:13[/i][/right]",
 	# "1_nephi_18_23": "And it came to pass that after we had sailed for the space of many days we did arrive at the promised land. (1 Nephi 18:23)",
 }
 

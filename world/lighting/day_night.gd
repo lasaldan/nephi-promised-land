@@ -145,7 +145,9 @@ func is_cycling() -> bool:
 
 # Move time forward to target over seconds (never backward: 22 to 8 goes
 # through the night). 0 seconds switches at once, for behind a black screen.
-func go_to_hour(target: float, seconds := 3.0) -> void:
+# easing shapes the change: EASE_OUT moves fast at first and settles slowly, for
+# a sunset that shows at once and then deepens.
+func go_to_hour(target: float, seconds := 3.0, easing: Tween.EaseType = Tween.EASE_IN_OUT) -> void:
 	if _tween:
 		_tween.kill()
 	var start := hour
@@ -155,7 +157,7 @@ func go_to_hour(target: float, seconds := 3.0) -> void:
 		return
 	_tween = create_tween()
 	_tween.tween_method(func(t: float) -> void: hour = start + ahead * t, 0.0, 1.0, seconds) \
-			.set_trans(Tween.TRANS_SINE)
+			.set_trans(Tween.TRANS_SINE).set_ease(easing)
 	await _tween.finished
 
 func is_night() -> bool:

@@ -8,9 +8,10 @@ extends StaticBody2D
 #
 # The babies breathe slowly while they sleep. Now and then one fusses: it
 # wriggles, a fist works free and it wails, playing one of cries if any are
-# set. Chapters can start and stop it:
-#   bassinets.fuss(Bassinets.LEFT)         fusses for fuss_seconds
-#   bassinets.fuss(Bassinets.RIGHT, 6.0)   ...or for 6 seconds
+# set. A fuss lasts at least as long as the cry, so a cry is never cut off.
+# Chapters can start and stop it:
+#   bassinets.fuss(Bassinets.LEFT)         fusses for fuss_seconds (or the cry)
+#   bassinets.fuss(Bassinets.RIGHT, 6.0)   ...or for 6 seconds (or the cry)
 #   bassinets.hush(Bassinets.RIGHT)        back to sleep now
 # With fuss_every set, they also fuss on their own, one at a time.
 #
@@ -43,8 +44,12 @@ const WRIGGLE_SECONDS := 0.2
 ## How long a fuss lasts when fuss() is not given a time.
 @export var fuss_seconds := 4.0
 ## Seconds between fusses on their own, picked at random in this range.
-## (0, 0) means they only fuss when told to.
-@export var fuss_every := Vector2.ZERO
+## (0, 0) means they only fuss when told to. Setting it starts the wait
+## for the next fuss afresh.
+@export var fuss_every := Vector2.ZERO:
+	set(value):
+		fuss_every = value
+		_schedule()
 
 # Seconds of fussing left for each baby (0 while asleep).
 var _fussing := [0.0, 0.0]
@@ -68,6 +73,10 @@ func has_baby(which: int) -> bool:
 func is_fussing(which: int) -> bool:
 	return _fussing[which] > 0.0
 
+# The cry heard from the cribs now, or null.
+func current_cry() -> AudioStream:
+	return _cry.stream if _cry and _cry.playing else null
+
 # The baby in that crib wakes and fusses for seconds (fuss_seconds if not
 # given), then drops back off.
 func fuss(which: int, seconds := -1.0) -> void:
@@ -77,8 +86,14 @@ func fuss(which: int, seconds := -1.0) -> void:
 	_fussing[which] = seconds if seconds > 0.0 else fuss_seconds
 	if not cries.is_empty():
 		_cry.global_position = _babies[which].global_position + Vector2(_babies[which].offset.x + 14, -20)
-		_cry.stream = cries.pick_random()
+		var cry: AudioStream = cries.pick_random()
+		# A different cry from the last, when there is more than one.
+		if cries.size() > 1:
+			while cry == _cry.stream:
+				cry = cries.pick_random()
+		_cry.stream = cry
 		_cry.play()
+		_fussing[which] = maxf(_fussing[which], cry.get_length())
 	if not was:
 		fussing_started.emit(which)
 

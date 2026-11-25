@@ -58,7 +58,11 @@ var working := false
 
 @export_group("Navigation")
 ## Steer around other walkers and the player instead of bumping into them.
-@export var avoidance := true
+@export var avoidance := true:
+	set(value):
+		avoidance = value
+		if _agent:
+			_agent.avoidance_enabled = value
 ## Half their width, for avoidance. Their collision diamond is about 16 wide.
 @export var body_radius := 8.0
 ## Habit walks (Meander, Patrol, ...) follow the navigation path. Off, as for
@@ -66,6 +70,12 @@ var working := false
 ## walks straight at them, so it potters about instead of taking the long way
 ## round a fence. Story go_to() walks still navigate.
 @export var habit_walks_navigate := true
+## Story go_to() walks follow the navigation path, when there is one. Off,
+## they walk straight at the spot. ShipChapter turns it off for everyone
+## aboard: the navigation is the land's, which knows nothing of the ship's
+## decks, so a path from it went round walls that are not there. The story
+## gives them their way about the ship point by point instead.
+var order_walks_navigate := true
 
 @export_group("Talking")
 ## How far Nephi can stand from them and still talk, in pixels. More for
@@ -766,7 +776,7 @@ func _start_walk(target: Vector2, speed: float, stuck_seconds: float, order: boo
 	working = false
 	_walk = {"target": target, "speed": speed, "stuck_limit": stuck_seconds, "order": order,
 			"through": through, "face": null, "best": INF, "since_progress": 0.0, "caught": 0.0,
-			"last_distance": INF, "navigating": _has_navigation() and (order or habit_walks_navigate)}
+			"last_distance": INF, "navigating": _has_navigation() and (order_walks_navigate if order else habit_walks_navigate)}
 	if _walk.navigating:
 		_agent.max_speed = speed * SPEED
 		_agent.target_position = spot_to_global(target)

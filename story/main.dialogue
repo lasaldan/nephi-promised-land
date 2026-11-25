@@ -57,3 +57,55 @@ nephi: I'll go make sure the ship is still on course. [ID:I_LL_GO_MAKE_SURE_THE_
 ~ sam_off_course
 sam: We're veering a bit off course. Let's get this ship pointed straight to the promised land. [ID:WE_RE_VEERING_A_BIT_OFF_COURSE_2EB95C]
 => END
+
+~ dusk_doing_great
+nephi: You're doing great, Sam. You've been steering most of the day. When you get tired let us know. We'll all take turns steering. [ID:YOU_RE_DOING_GREAT_SAM_YOU_VE_FFB8B7]
+=> END
+
+~ dusk_light_lamps
+sam: The sun is setting. It will be getting dark soon. Would you light the three lamps up here? [ID:THE_SUN_IS_SETTING_IT_WILL_BE_1C5EE8]
+nephi: Good idea. I'll light the lamps. [ID:GOOD_IDEA_I_LL_LIGHT_THE_LAMPS_2A2855]
+=> END
+
+~ dusk_gather
+lehi: Let's all gather upstairs. [ID:LET_S_ALL_GATHER_UPSTAIRS_41D70D]
+=> END
+
+~ dusk_family_prayer
+lehi: My dear family, this ship is our home for the coming months as we cross the sea. We must rely on the Lord to keep us safe. [ID:MY_DEAR_FAMILY_THIS_SHIP_IS_OU_4D87DB]
+lehi: Please treat each other kindly and keep the commandments and we will make it to the Promised Land where we can live in peace. [ID:PLEASE_TREAT_EACH_OTHER_KINDLY_321DA0]
+lehi: Sam, will you please pray for us? [ID:SAM_WILL_YOU_PLEASE_PRAY_FOR_U_E8D349]
+sam: Yes, Father. [ID:YES_FATHER_24E7FB]
+=> END
+
+~ merriment_sam_asks
+sam: Laman, Lemuel. Can you please be quieter? The babies can't sleep with the noise. [ID:LAMAN_LEMUEL_CAN_YOU_PLEASE_BE_8B2672]
+laman: Go back downstairs, Sam. Maybe it's you walking around that's keeping them awake! [ID:GO_BACK_DOWNSTAIRS_SAM_MAYBE_I_F59844]
+lemuel: Yeah, go back to bed, brother. [ID:YEAH_GO_BACK_TO_BED_BROTHER_65F9A9]
+=> END
+
+~ bound_wife_asks
+ishmael_daughter_5: Nephi, it's hard for us to get the babies to sleep with the dancing and singing. Can you do something? [ID:NEPHI_IT_S_HARD_FOR_US_TO_GET_B70D27]
+nephi: I don't know if they will listen to me, but I'll go try. [ID:I_DON_T_KNOW_IF_THEY_WILL_LIST_A7D4B3]
+=> END
+
+~ bound_nephi_pleads
+nephi: Brothers, I worry that you have forgotten the power of the Lord that has been leading us for years. [ID:BROTHERS_I_WORRY_THAT_YOU_HAVE_2DFF69]
+nephi: Please heed our father's words and be kind to the others on the ship. I worry the Lord will smite us if you continue this rudeness. [ID:PLEASE_HEED_OUR_FATHER_S_WORDS_9372EA]
+=> END
+
+~ bound_laman_refuses
+laman: You are always trying to be a leader over us. We worked hard on this ship, and now we're having some fun. Leave us alone. [ID:YOU_ARE_ALWAYS_TRYING_TO_BE_A_72087A]
+nephi: Brothers, please. Keep the commandments of God and cease this rudeness. Otherwise we may all drown! [ID:BROTHERS_PLEASE_KEEP_THE_COMMA_D990AD]
+laman: You're not going to be a ruler over us. Lemuel, grab those ropes. [ID:YOU_RE_NOT_GOING_TO_BE_A_RULER_25861C]
+=> END
+
+~ bound_liahona_stops
+ishmael_son_1: Laman, Lemuel! The Liahona isn't working! It isn't pointing the way to go any more! [ID:LAMAN_LEMUEL_THE_LIAHONA_ISN_T_960770]
+=> END
+
+~ bound_at_helm
+laman: Just keep the ship pointed straight, we'll make it. [ID:JUST_KEEP_THE_SHIP_POINTED_STR_096B39]
+lemuel: Are you sure? The wind can blow us off course. [ID:ARE_YOU_SURE_THE_WIND_CAN_BLOW_DDDB10]
+laman: I'm in charge now. Keep the ship going straight. [ID:I_M_IN_CHARGE_NOW_KEEP_THE_SHI_8E36FC]
+=> END
