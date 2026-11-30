@@ -22,7 +22,8 @@ extends NavigationRegion2D
 const GROUP := "world_navigation"
 
 ## The walkable area, in world pixels. Empty: the used cells of the ground
-## layers, or DEFAULT_BOUNDS when they have none yet.
+## layers, or DEFAULT_BOUNDS when they have none yet, widened to take in the
+## tiles of any chapter Set showing out beyond it.
 @export var bounds := Rect2()
 ## Half a body's width. Paths keep this far from walls.
 @export var agent_radius := 8.0
@@ -91,16 +92,30 @@ func rebuild() -> void:
 func _area() -> Rect2:
 	if bounds.has_area():
 		return bounds
+	var used := _used_area(ground) if ground else Rect2()
+	var area := used if used.has_area() else DEFAULT_BOUNDS
+	# A Set placed out beyond that, as the promised land is, while it shows.
+	var chapters := get_parent().get_node_or_null("Chapters")
+	if chapters:
+		for content in chapters.get_children():
+			var set := content.get_node_or_null("Set") as Node2D
+			if content is ChapterContent and set and set.is_visible_in_tree():
+				var shown := _used_area(set)
+				if shown.has_area():
+					area = area.merge(shown)
+	return area
+
+# The used cells of every TileMapLayer under node, in world pixels.
+func _used_area(node: Node) -> Rect2:
 	var used := Rect2()
-	if ground:
-		for node in ground.find_children("*", "TileMapLayer", true, false):
-			var layer := node as TileMapLayer
-			var cells := layer.get_used_rect()
-			if cells.has_area() and layer.tile_set:
-				var size := Vector2(layer.tile_set.tile_size)
-				var rect := layer.get_global_transform() * Rect2(Vector2(cells.position) * size, Vector2(cells.size) * size)
-				used = rect if not used.has_area() else used.merge(rect)
-	return used if used.has_area() else DEFAULT_BOUNDS
+	for child in node.find_children("*", "TileMapLayer", true, false):
+		var layer := child as TileMapLayer
+		var cells := layer.get_used_rect()
+		if cells.has_area() and layer.tile_set:
+			var size := Vector2(layer.tile_set.tile_size)
+			var rect := layer.get_global_transform() * Rect2(Vector2(cells.position) * size, Vector2(cells.size) * size)
+			used = rect if not used.has_area() else used.merge(rect)
+	return used
 
 # Every StaticBody2D under the world that is in play now, as obstructions.
 # Hidden or disabled ones (a Set not showing, a log already taken) are left out.

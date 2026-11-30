@@ -9,6 +9,8 @@ extends Sprite2D
 #   await bonds.tighten()
 #   ...
 #   await bonds.loosen()
+# A later chapter that opens with him still bound puts them on already tight:
+#   MastBonds.tied(getPlayer())
 
 const TEXTURE := preload("res://world/props/bound_ropes.png")
 # The cords' pixel (14, 28) is his feet.
@@ -20,6 +22,28 @@ static func bind(who: Node2D) -> MastBonds:
 	who.add_child(bonds)
 	return bonds
 
+# Already bound fast: the cords he has on, or new ones, all showing.
+static func tied(who: Node2D) -> MastBonds:
+	var bonds := who.get_node_or_null("MastBonds") as MastBonds
+	if bonds == null or bonds.is_queued_for_deletion():
+		bonds = bind(who)
+	bonds._tight = true
+	if bonds.is_node_ready():
+		bonds._show_tight()
+	return bonds
+
+# Off him at once, if he has them.
+static func untie(who: Node2D) -> void:
+	var bonds := who.get_node_or_null("MastBonds")
+	if bonds:
+		bonds.queue_free()
+
+var _tight := false
+
+func _show_tight() -> void:
+	region_rect = Rect2(Vector2.ZERO, texture.get_size())
+	modulate.a = 1.0
+
 func _ready() -> void:
 	texture = TEXTURE
 	centered = false
@@ -29,6 +53,8 @@ func _ready() -> void:
 	region_enabled = true
 	region_rect = Rect2(Vector2.ZERO, texture.get_size())
 	modulate.a = 0.0
+	if _tight:
+		_show_tight()
 
 # The turns appear one after another, the ankles last, over seconds.
 func tighten(seconds := 1.6) -> void:

@@ -67,6 +67,8 @@
 [ext_resource type="PackedScene" path="res://world/props/bassinets.tscn" id="78_bassinets"]
 [ext_resource type="PackedScene" path="res://world/props/ship_lantern.tscn" id="79_lantern"]
 [ext_resource type="PackedScene" path="res://world/props/fire_stones.tscn" id="80_fire_stones"]
+[ext_resource type="PackedScene" path="res://world/props/storm_mess.tscn" id="81_storm_mess"]
+[ext_resource type="PackedScene" path="res://world/promised_land/promised_land.tscn" id="82_promised_land"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_stairs"]
 size = Vector2(44, 15.024994)
@@ -415,6 +417,9 @@ flip = true
 position = Vector2(563, 98)
 flip = true
 
+[node name="StormMess" parent="Chapters/ShipAtSea/Ship/Upper" unique_id=1735002104 instance=ExtResource("81_storm_mess")]
+visible = false
+
 [node name="Zoram" parent="Chapters/ShipAtSea/Ship/Upper" unique_id=203694312 instance=ExtResource("35_zoram")]
 position = Vector2(232, 68)
 collision_layer = 2
@@ -510,6 +515,9 @@ tile_set = ExtResource("61_jerusalem")
 
 [node name="Coast" parent="Chapters" unique_id=1842277364 instance=ExtResource("62_coast")]
 position = Vector2(-2560, -4160)
+
+[node name="PromisedLand" parent="Chapters" unique_id=1735002217 instance=ExtResource("82_promised_land")]
+position = Vector2(6400, 0)
 
 [node name="Camp" type="Node2D" parent="Chapters" unique_id=1501275458]
 

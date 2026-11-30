@@ -694,7 +694,13 @@ func stopLightning() -> void:
 	world.rain.lightning_every = 0.0
 
 func lightningStrikes(strength: float = 1.0) -> void:
-	await world.rain.strike(strength)
+	# Waits out the flash on a timer, not on the strike itself: a random
+	# strike in the meantime replaces its flash, which then never finishes.
+	world.rain.strike(strength)
+	await delay(LIGHTNING_FLASH_SECONDS)
+
+# About how long a strike's flash lasts (Rain.strike()).
+const LIGHTNING_FLASH_SECONDS := 0.85
 
 # The sea under the ship (world/weather/ship_sway.gd): 0 is a calm swell, 1 a
 # storm, with the ship heaving higher and slower and tipping harder. Like the

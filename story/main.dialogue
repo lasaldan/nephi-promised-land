@@ -109,3 +109,51 @@ laman: Just keep the ship pointed straight, we'll make it. [ID:JUST_KEEP_THE_SHI
 lemuel: Are you sure? The wind can blow us off course. [ID:ARE_YOU_SURE_THE_WIND_CAN_BLOW_DDDB10]
 laman: I'm in charge now. Keep the ship going straight. [ID:I_M_IN_CHARGE_NOW_KEEP_THE_SHI_8E36FC]
 => END
+
+~ storm_lehi_pleads
+lehi: My sons, this is not how you should treat your brother. You know he is a good man. [ID:MY_SONS_THIS_IS_NOT_HOW_YOU_SH_71CAD0]
+laman: He is trying to be a leader over us all, even you! [ID:HE_IS_TRYING_TO_BE_A_LEADER_OV_71924C]
+lehi: Please, your mother is not well. This storm is making her even more sick. Release Nephi so the Lord will end this storm. [ID:PLEASE_YOUR_MOTHER_IS_NOT_WELL_74875C]
+laman: I won't. I'm in charge now. [ID:I_WON_T_I_M_IN_CHARGE_NOW_DEBFCB]
+=> END
+
+~ storm_wife_pleads
+ishmael_daughter_5: Laman, Lemuel. Brothers, please release my husband. The babies are sick, your mother Sariah is sick, and your father Lehi is sick. [ID:LAMAN_LEMUEL_BROTHERS_PLEASE_R_A0EECA]
+laman: No. I will not untie him. I'm in charge now. Get below and stay there. And tell everyone else to stay there, too. [ID:NO_I_WILL_NOT_UNTIE_HIM_I_M_IN_0E733A]
+=> END
+
+~ storm_brothers_afraid
+lemuel: Laman, the storm is getting pretty bad. Could the storm be upon us because of what we did to Nephi? [ID:LAMAN_THE_STORM_IS_GETTING_PRE_DA2220]
+laman: I don't know Lemuel, but I'm the oldest, so I should be in charge, not him. [ID:I_DON_T_KNOW_LEMUEL_BUT_I_M_TH_53C36A]
+laman: We'll keep sailing and hope to get through the storm. [ID:WE_LL_KEEP_SAILING_AND_HOPE_TO_6C0410]
+=> END
+
+~ storm_son_fears
+ishmael_son_1: Laman, this storm is so big. I fear we will all drown here. [ID:LAMAN_THIS_STORM_IS_SO_BIG_I_F_37C246]
+laman: What can we do, other than keep going? [ID:WHAT_CAN_WE_DO_OTHER_THAN_KEEP_B8C72D]
+ishmael_son_1: We could untie Nephi. [ID:WE_COULD_UNTIE_NEPHI_17C644]
+laman: We can't! He'll try to rule over us again! [ID:WE_CAN_T_HE_LL_TRY_TO_RULE_OVE_38273A]
+lemuel: Maybe that's better than us and our families drowning. [ID:MAYBE_THAT_S_BETTER_THAN_US_AN_B3018E]
+=> END
+
+~ loosed_wife_free
+ishmael_daughter_5: Nephi! You're free! [ID:NEPHI_YOU_RE_FREE_4B8A50]
+=> END
+
+~ loosed_wife_babies
+ishmael_daughter_5: The babies aren't sleeping, and your Mother and Father are very sick. [ID:THE_BABIES_AREN_T_SLEEPING_AND_868EFC]
+nephi: I'll check on them now. [ID:I_LL_CHECK_ON_THEM_NOW_11CB90]
+=> END
+
+~ loosed_lehi
+lehi: It is good to see you my son. We may survive this storm now. [ID:IT_IS_GOOD_TO_SEE_YOU_MY_SON_W_00D16C]
+=> END
+
+~ loosed_sariah
+sariah: Nephi. I wasn't sure if I'd see you again. I hope to see the promised land, but I'm not sure if I will. [ID:NEPHI_I_WASN_T_SURE_IF_I_D_SEE_4E7BD6]
+nephi: Mother, Father. I love you both. I'll go try to right the ship. [ID:MOTHER_FATHER_I_LOVE_YOU_BOTH_90A212]
+=> END
+
+~ tidy_food
+nephi: The storm has tossed around our food. I should put it back in the crates. [ID:THE_STORM_HAS_TOSSED_AROUND_OU_7E02C5]
+=> END

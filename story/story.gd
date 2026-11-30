@@ -11,6 +11,10 @@ const CHAPTER_SCRIPTS: Array[Script] = [
 	preload("res://story/chapters/ship_dusk.gd"),
 	preload("res://story/chapters/ship_merriment.gd"),
 	preload("res://story/chapters/ship_bound.gd"),
+	preload("res://story/chapters/ship_storm.gd"),
+	preload("res://story/chapters/ship_loosed.gd"),
+	preload("res://story/chapters/ship_tidy.gd"),
+	preload("res://story/chapters/land_arrival.gd"),
 ]
 
 # Where a finished save opens, free to explore: a chapter that is not part

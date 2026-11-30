@@ -18,6 +18,16 @@ const TEXT := {
 	"quest_return_fire_stones": "Put the fire stones back",
 	"quest_gather_at_bow": "Gather with the family at the bow",
 	"quest_speak_with_brothers": "Speak with Laman and Lemuel",
+	"quest_check_on_family": "Check on your family below deck",
+	"quest_check_on_lehi": "Check on Lehi",
+	"quest_check_on_sariah": "Check on Sariah",
+	"quest_check_liahona": "Check the Liahona",
+	"quest_pray_at_liahona": "Hold the pray button and pray",
+	"quest_steer_again": "Steer the ship the right way again",
+	"quest_bananas_to_crate": "Put the bananas back in their crate",
+	"quest_apples_to_crate": "Put the apples back in their crate",
+	"quest_oranges_to_crate": "Put the oranges back in their crate",
+	"quest_ropes_to_mast": "Coil the ropes by the mast",
 }
 
 # Quests that count down, by the key a tap reads (which leaves the number
@@ -27,6 +37,10 @@ const TEXT := {
 const COUNTED := {
 	# "quest_more_seeds": ["Collect %d more seed", "Collect %d more seeds"],
 	"quest_lamps_left": ["Light %d more upper lamp", "Light %d more upper lamps"],
+	"quest_bananas_left": ["Pick up %d more banana", "Pick up %d more bananas"],
+	"quest_apples_left": ["Pick up %d more apple", "Pick up %d more apples"],
+	"quest_oranges_left": ["Pick up %d more orange", "Pick up %d more oranges"],
+	"quest_ropes_left": ["Pick up %d more loose rope", "Pick up %d more loose ropes"],
 }
 
 # A key returns its words in the current language: the translation whose

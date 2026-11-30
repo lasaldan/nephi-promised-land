@@ -9,7 +9,9 @@ extends ShipChapter
 # the Liahona stops (18:12) and Ishmael's elder son calls out. Laman and
 # Lemuel go to him, Laman says to keep straight on, and they know not where
 # to steer (18:13): the clouds close in, the rain comes and the sea rises.
-# Held for now after that: in STORY_SCRIPT.txt the storm goes on from here.
+# Night falls on the storm with the babies crying almost without a break and
+# the ship groaning louder, and once it is dark it fades to black, into
+# ship_storm.
 
 const DAY := 10.0
 
@@ -54,7 +56,6 @@ const LEMUEL_WAY: Array[Vector2] = [Vector2(150, 124), Vector2(154, 158)]
 # The shove: Nephi pushed back east along the deck facing them, then north
 # against the mast, his back to it, facing down. They stand before him.
 const SHOVE_EAST := Vector2(292, 182)
-const MAST_SPOT := Vector2(320, 154)
 const SHOVE_EAST_SECONDS := 1.8
 const SHOVE_NORTH_SECONDS := 0.7
 # Where they keep, from him, while they push him east.
@@ -72,19 +73,18 @@ const VIEW_SECONDS := 2.0
 const LAMAN_HELM_WAY: Array[Vector2] = [Vector2(420, 168), Vector2(484, 124)]
 const LEMUEL_HELM_WAY: Array[Vector2] = [Vector2(420, 178), Vector2(478, 150)]
 
-# The Liahona's brass going dull as it stops.
-const LIAHONA_DEAD := Color(0.55, 0.55, 0.62)
+# How long the Liahona's brass takes to go dull (LIAHONA_DEAD) as it stops.
 const LIAHONA_DIM_SECONDS := 2.5
 
 # The storm.
-const STORM_RAIN := 0.85
 const STORM_RAIN_SECONDS := 8.0
 const STORM_SEA_SECONDS := 10.0
-const STORM_WIND := -90.0
-const STORM_FOG := 0.25
-const STORM_LIGHTNING_EVERY := 9.0
-const DRIVEN_BACK_HEADING := -6.0
 const DRIVEN_BACK_SECONDS := 14.0
+# Then night falls on it over NIGHTFALL_SECONDS, and once it is dark the
+# picture holds for DARK_SECONDS before fading to black.
+const STORM_NIGHT := 21.5
+const NIGHTFALL_SECONDS := 10.0
+const DARK_SECONDS := 2.0
 
 func everyone() -> Dictionary:
 	var plan := {
@@ -113,7 +113,7 @@ func _init() -> void:
 	id = "ship_bound"
 	title = "Bound to the Mast"
 	starts_after = "ship_merriment"
-	ends_on = END_ON_HOLD
+	ends_on = END_ON_CUTSCENE
 	set_id = "ship_at_sea"
 
 func setup(w):
@@ -224,8 +224,15 @@ func play():
 	await waitForScrollVoice()
 	await delay(9.0)
 	await hideScroll()
-	# Next: Lehi and Nephi's wife plead with them through the storm
-	# (STORY_SCRIPT.txt).
+
+	# Night falls on the storm, the babies crying all the while below and
+	# the timbers groaning louder, and it goes dark.
+	bassinets().fuss_every = BABY_FUSS_STORM
+	baby_cries(4.0)
+	set_creaking(CREAK_DB_STORM, NIGHTFALL_SECONDS)
+	await setTimeOfDay(STORM_NIGHT, NIGHTFALL_SECONDS)
+	await delay(DARK_SECONDS)
+	await fade_out_and_hold()
 
 # The dance stops and they all turn to Nephi.
 func _stop_the_dance() -> void:

@@ -1,0 +1,167 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/props/storm_mess.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://world/props/fruit_pickup.tscn" id="2_fruit"]
+[ext_resource type="PackedScene" path="res://world/props/loose_rope.tscn" id="3_rope"]
+[ext_resource type="Texture2D" path="res://world/props/puddle.png" id="4_puddle"]
+[ext_resource type="Texture2D" path="res://world/props/rope_coil.png" id="5_coil"]
+[ext_resource type="Resource" path="res://world/items/BananaInventoryItem.tres" id="6_banana"]
+[ext_resource type="Resource" path="res://world/items/AppleInventoryItem.tres" id="7_apple"]
+[ext_resource type="Resource" path="res://world/items/OrangeInventoryItem.tres" id="8_orange"]
+
+[node name="StormMess" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_script")
+
+[node name="Puddles" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Puddle1" type="Sprite2D" parent="Puddles"]
+position = Vector2(122, 124)
+texture = ExtResource("4_puddle")
+centered = false
+offset = Vector2(-20, -3)
+hframes = 3
+frame = 1
+
+[node name="Puddle2" type="Sprite2D" parent="Puddles"]
+position = Vector2(206, 192)
+texture = ExtResource("4_puddle")
+centered = false
+offset = Vector2(-20, -3)
+hframes = 3
+frame = 0
+
+[node name="Puddle3" type="Sprite2D" parent="Puddles"]
+position = Vector2(352, 178)
+texture = ExtResource("4_puddle")
+centered = false
+offset = Vector2(-20, -3)
+hframes = 3
+frame = 2
+
+[node name="Puddle4" type="Sprite2D" parent="Puddles"]
+position = Vector2(-24, 136)
+texture = ExtResource("4_puddle")
+centered = false
+offset = Vector2(-20, -3)
+hframes = 3
+frame = 0
+
+[node name="Puddle5" type="Sprite2D" parent="Puddles"]
+position = Vector2(262, 72)
+texture = ExtResource("4_puddle")
+centered = false
+offset = Vector2(-20, -3)
+hframes = 3
+frame = 1
+
+[node name="Puddle6" type="Sprite2D" parent="Puddles"]
+position = Vector2(420, 104)
+texture = ExtResource("4_puddle")
+centered = false
+offset = Vector2(-20, -3)
+hframes = 3
+frame = 2
+
+[node name="Puddle7" type="Sprite2D" parent="Puddles"]
+position = Vector2(40, 186)
+texture = ExtResource("4_puddle")
+centered = false
+offset = Vector2(-20, -3)
+hframes = 3
+frame = 1
+
+[node name="Fruit" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="StrayBanana1" parent="Fruit" instance=ExtResource("2_fruit")]
+position = Vector2(150, 76)
+kind = 32
+amount = 0
+item = ExtResource("6_banana")
+collectable = false
+
+[node name="StrayBanana2" parent="Fruit" instance=ExtResource("2_fruit")]
+position = Vector2(-38, 106)
+kind = 32
+amount = 0
+item = ExtResource("6_banana")
+collectable = false
+
+[node name="StrayBanana3" parent="Fruit" instance=ExtResource("2_fruit")]
+position = Vector2(404, 186)
+kind = 32
+amount = 0
+item = ExtResource("6_banana")
+collectable = false
+
+[node name="StrayApple1" parent="Fruit" instance=ExtResource("2_fruit")]
+position = Vector2(100, 188)
+kind = 19
+amount = 0
+item = ExtResource("7_apple")
+collectable = false
+
+[node name="StrayApple2" parent="Fruit" instance=ExtResource("2_fruit")]
+position = Vector2(304, 128)
+kind = 19
+amount = 0
+item = ExtResource("7_apple")
+collectable = false
+
+[node name="StrayApple3" parent="Fruit" instance=ExtResource("2_fruit")]
+position = Vector2(232, 72)
+kind = 19
+amount = 0
+item = ExtResource("7_apple")
+collectable = false
+
+[node name="StrayOrange1" parent="Fruit" instance=ExtResource("2_fruit")]
+position = Vector2(-6, 152)
+kind = 27
+amount = 0
+item = ExtResource("8_orange")
+collectable = false
+
+[node name="StrayOrange2" parent="Fruit" instance=ExtResource("2_fruit")]
+position = Vector2(392, 70)
+kind = 27
+amount = 0
+item = ExtResource("8_orange")
+collectable = false
+
+[node name="StrayOrange3" parent="Fruit" instance=ExtResource("2_fruit")]
+position = Vector2(190, 188)
+kind = 27
+amount = 0
+item = ExtResource("8_orange")
+collectable = false
+
+[node name="Ropes" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="LooseRope1" parent="Ropes" instance=ExtResource("3_rope")]
+position = Vector2(136, 168)
+
+[node name="Sprite" parent="Ropes/LooseRope1" index="0"]
+frame = 0
+
+[node name="LooseRope2" parent="Ropes" instance=ExtResource("3_rope")]
+position = Vector2(268, 188)
+
+[node name="Sprite" parent="Ropes/LooseRope2" index="0"]
+frame = 1
+
+[node name="LooseRope3" parent="Ropes" instance=ExtResource("3_rope")]
+position = Vector2(440, 150)
+
+[node name="Sprite" parent="Ropes/LooseRope3" index="0"]
+frame = 2
+
+[node name="RopeCoil" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(298, 164)
+texture = ExtResource("5_coil")
+centered = false
+offset = Vector2(-12, -14)

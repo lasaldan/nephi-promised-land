@@ -1,37 +1,133 @@
-Intro: 
-Many years ago my family and I lived in Jerusalem. My father, a prophet of God, saw in a vision that Jerusalem would be destroyed. We left our home and traveled in the wilderness for many years. The Lord led us to a land which we called Bountiful, as it had much fruit and honey and was along the seashore. There I and my family built a ship and loaded it with enough provisions to cross the sea.
+Intro:
+Many years ago my family and I lived in Jerusalem. My father, a prophet of God, saw in a vision that Jerusalem would be destroyed. We left our home and traveled in the wilderness for many years. The Lord led us to a land which we called Bountiful, as it had much fruit and honey and was along the seashore. There my family and I built a ship and loaded it with enough provisions to cross the sea.
 
 Title card
-The Promised Land 
+The Promised Land
 -- subtitle here --
-1 Nephi 18:5 
+1 Nephi 18:5
 And it came to pass after we had all gone down into the ship, ... we did put forth into the sea and were driven forth before the wind towards the promised land.
 
 
-Opening Scene
+Scene: Opening
+Starts: Upper Ship Deck
 
-Do a task on the ship, maybe checking on people below deck (maybe Mother is ill).
-Do another task, maybe take food to people 
-Check on the Liahona and make sure the ship is pointed the right direction, steering it with a mini activity
+Nephi: The land Bountiful was so beautiful. It was hard to leave, but now we are on our way to the Promised Land.
 
-As it gets dark, light small candles and lamps to provide light.
-Lehi has a family prayer on the water.
+Nephi: Sam is steering the ship. I’ll go check on him and see how the ship is working.
 
-Fades back in at night with Laman, Lemuel, and Ishmael's sons and their wives singing and dancing, but being very rude to everyone who comes up the deck and asks them to be quiet so they can sleep. Show babies on the ship.
+Quest: Check on Sam at the helm
+Goal: Sam
 
-Fades out, "Many days and nights later..."
+Sam: This is a great ship, Nephi. It’s working very well. And the Liahona is pointing straight ahead.
 
-Fade in, day. Shows them dancing again.
+Nephi: Good job, Sam. I’m going to go check on the animals below and see if everything is alright down there.
+
+Quest: Check on the animals below deck
+Goal: Animal Paddock area
+
+Nephi: The animals look like they’re settled.
+
+Sariah: Nephi, would you please bring me something to eat? I don’t know if I can make it up the stairs with the ship moving.
+
+Nephi: Of course, Mother. I’ll bring you a banana
+
+Quest: Get Mother a banana
+Goal: Banana in Inventory
+
+Quest: Take the banana to Mother
+Goal: Mother
+
+NOTE: Ship begins to slightly rotate off course during this conversation
+
+Sariah: Thank you, Nephi. You are always so thoughtful.
+
+Sariah: I’m excited to see the promised Land, but I worry about this long voyage. I am getting old, and the sea is hard on me.
+
+Nephi: I trust the Lord will carry us there safely, Mother. He has led us this far.
+
+Nephi: I’ll go make sure the ship is still on course.
+
+Quest: Make sure ship is on course
+Goal: Sam
+
+Sam: We’re veering a bit off course. Let’s get this ship pointed straight to the promised land.
+
+NOTE: Switch places with Sam using code
+
+ACTIVITY: Steer the ship using a wheel, as the wheel turns, the ship rotates smoothly and a ‘compass/liahona’ points the way the ship is facing, there is a narrow wedge that is the ‘correct’ way. The needle needs to stay in the wedge for a few seconds to complete the activity.
+
+Nephi: You’re doing great, Sam. You’ve been steering most of the day. When you get tired let us know. We’ll all take turns steering.
+
+NOTE: fade time of day toward sunset
+
+Sam: The sun is setting. It will be getting dark soon. Would you light the three lamps up here?
+
+Nephi: Good idea. I’ll light the lamps.
+
+Quest: Light the upper lamps
+Goal: All three lights lit by grabbing lamp from downstairs and lighting the lamps upstairs.
+
+Quest: Return the lamp
+Goal: Lower empty lamp area
+
+Lehi: Let’s all gather upstairs.
+
+NOTE: Everybody animates toward the upstairs bow. Once everyone arrives, the Player included, continue.
+
+Lehi: My dear family, this ship is our home for the coming months as we cross the sea. We must rely on the Lord to keep us safe.
+
+Lehi: Please treat each other kindly and keep the commandments and we will make it to the Promised Land where we can live in peace.
+
+Lehi: Sam, will you please pray for us?
+
+Sam: Yes, Father.
+
+NOTE: Everyone folds arms, waits a few seconds, then fades out.
+
+NOTE: Music (drum and lyre) begins to be played. For a few seconds blackness. Fades back in at night with Laman, Lemuel, and Ishmael's sons and their wives singing and dancing on the upper deck bow in the lamp light. Use a few frames from the tileset like weapon swing, hoe, etc and rotation to immitate dancing. One of the sons of ishmael is sitting with the Lyre on his lap and one with a drum
+
+NOTE: Sam comes up the stairs. Hear a baby cry.
+
+Sam: Laman, Lemuel. Can you please be quieter? The babies can’t sleep with the noise.
+
+Laman: Go back downstairs, Sam. Maybe it’s you walking around that’s keeping them awake!
+
+Lemuel: Yeah, go back to bed, brother.
+
+NOTE: Sam walks back downstairs.
+
+Fades out, "Many days and sleepless nights later..."
+
+Fade in, day. Shows them dancing again. Ishmael Son 1 is at the helm driving the ship.
 
 1 Nephi 18:9
-And after we had been driven forth before the wind for the space of many days, behold, my brethren and the sons of Ishmael and also their wives began to make themselves merry, insomuch that they began to dance, and to sing, and to speak with much rudeness, yea, even that they did forget by what power they had been brought thither; yea, they were lifted up unto exceeding rudeness.
+And after we had been driven forth before the wind for the space of many days, behold, my brethren and the sons of Ishmael and also their wives began to make themselves merry, insomuch that they began to dance, and to sing, and to speak with much rudeness.
+1 Nephi 18:9 Yea, even that they did forget by what power they had been brought thither; yea, they were lifted up unto exceeding rudeness.
 
-Nephi goes up and tells them that he's worried they have forgotten the power of the Lord that has been leading them for years.
+NOTE: Cut to Nephi downstairs with others in bed or sitting around. Two of the women (one Nephi’s wife) are tending to the babies.
+
+Nephi’s Wife: Nephi, It’s hard for us to get the babies to sleep with the dancing and singing. Can you do something?
+
+Nephi: I don’t know if they will listen to me, but I’ll go try.
+
+Quest: Speak with Laman and Lemuel
+Goal: Top of the Stairs
+
+Nephi: Brothers, I worry that you have forgotten the power of the Lord that has been leading us for years.
+
+Nephi: Please heed our father’s words and be kind to the others on the ship. I worry the Lord will smite us if you continue this rudeness.
 
 1 Nephi 18:10
 And I, Nephi, began to fear exceedingly lest the Lord should be angry with us, and smite us because of our iniquity, that we should be swallowed up in the depths of the sea;
 
-Laman and Lemuel argue with Nephi and push him up to the mast. Cords appear around him as the next scripture is read.
+Laman: You are always trying to be a leader over us. We worked hard on this ship, and now we’re having some fun. Leave us alone.
+
+Nephi: Brothers, please. Keep the commandments of God and cease this rudeness. Otherwise we may all drown!
+
+Laman: You’re not going to be a ruler over us. Lemuel, grab those ropes.
+
+NOTE: Both Laman and Lemuel walk toward Nephi, pushing the player up against the mast. Ropes appear, binding Nephi to the mast around his shoulders and feet.
+Camera shifts to include the helm area.
 
 1 Nephi 18:11
 And it came to pass that Laman and Lemuel did take me and bind me with cords, and they did treat me with much harshness;
@@ -39,74 +135,163 @@ And it came to pass that Laman and Lemuel did take me and bind me with cords, an
 1 Nephi 18:12
 And it came to pass that after they had bound me insomuch that I could not move, the compass, which had been prepared of the Lord, did cease to work.
 
-Ishmael_son_1 has been standing at the Liahona and steering, Camera moves to him and he says the compass is no longer working
+Ishmael Son 1: Laman, Lemuel! The Liahona isn’t working! It isn’t pointing the way to go any more!
+
+Note: Laman and Lemuel walk up to the Helm
+
+Laman: Just keep the ship pointed straight, we’ll make it.
+
+Lemuel: Are you sure? The wind can blow us off course.
+
+Laman: I’m in charge now. Keep the ship going straight.
 
 1 Nephi 18:13
-Wherefore, they knew not whither they should steer the ship
+They knew not whither they should steer the ship
 
 Rain starts falling, and clouds darken the sky. Ship starts to sway
 
 1 Nephi 18:13
 There arose a great storm, yea, a great and terrible tempest, and we were driven back upon the waters for the space of three days;
 
-Lehi tries to convince them and speaks many things unto them.
-Nephi's wife tries to convince them with tears and prayers.
-Ship deck looks disheveled. Fruit laying about, ropes out of place, etc.
+Fade to night over 10 seconds or so, with baby cries almost constant. Increase the volume on the ship creaking. Once night has set, fade to black.
+
+Fade in morning, Nephi still tied up, the ship still rocking and heaving, babies crying, and fruit from the crates above deck is scattered around the deck.
+
+Lehi emerges to the upper deck.
+
+Lehi: My sons, this is not how you should treat your brother. You know he is a good man.
+
+Laman: He is trying to be a leader over us all, even you!
+
+Lehi: Please, your mother is not well. This storm is making her even more sick. Release Nephi so the Lord will end this storm.
+
+Laman: I won’t. I’m in charge now.
+
+1 Nephi 18:17
+Now my father, Lehi, had said many things unto them…, but behold they did breathe out many threatenings against anyone that should speak for me.
+
+Lehi walks back downstairs.
+
+5 seconds of ship tossing.
+
+Nephi’s Wife emerges to the upper deck.
+
+Nephi's wife: Laman, Lemuel. Brothers, please release my husband. The babies are sick, your mother Sariah is sick, and your father Lehi is sick.
+
+Laman: No. I will not untie him. I’m in charge now. Get below and stay there. And tell everyone else to stay there, too.
+
+Nephi’s wife returns below deck.
+
+Lemuel: Laman, the storm is getting pretty bad. Could the storm be upon us because of what we did to Nephi?
+
+Laman: I don’t know Lemuel, but I’m the oldest, so I should be in charge, not him.
+
+Laman: We’ll keep sailing and hope to get through the storm.
 
 1 Nephi 18:13
-and they began to be frightened exceedingly lest they should be drowned in the sea; nevertheless they did not loose me.
+They began to be frightened exceedingly lest they should be drowned in the sea; nevertheless they did not loose me.
 
-Puddles appear on the ship
-Laman and Lemuel and the Sons of Ishmael discuss their concerns that the ship would sink.
+Fade Out, “Days later…”
+
+Ship deck looks disheveled. Fruit laying about, ropes out of place, etc. Puddles on the ship deck
+
+Son of Ishmael: Laman, this storm is so big. I fear we will all drown here.
+
+Laman: What can we do, other than keep going?
+
+Son of Ishmael: We could untie Nephi.
+
+Laman: We can’t! He’ll try to rule over us again!
+
+Lemuel: Maybe that’s better than us and our families drowning.
 
 1 Nephi 18:15
 And it came to pass that we were about to be swallowed up in the depths of the sea.
 
-Maybe some kind of big wave lands on the ship?
+Note: Ship heaves and rolls dramatically
 
-Fade out, Several days later...
+Fade out, “Days later…”
 
 1 Nephi 18:15
-And after we had been driven back upon the waters for the space of four days, my brethren began to see that the judgments of God were upon them, and that they must perish save that they should repent of their iniquities; wherefore, they came unto me, and loosed the bands which were upon my wrists, and behold they had swollen exceedingly; and also mine ankles were much swollen, and great was the soreness thereof.
+And after we had been driven back upon the waters for the space of four days, my brethren began to see that the judgments of God were upon them, and that they must perish save that they should repent of their iniquities; wherefore, they came unto me, and loosed the bands which were upon my wrists, …and also mine ankles.
 
-Laman and Lemuel walk up to Nephi and the bindings disappear. Nephi has red wrists. He takes prayer stance
+Note: Laman and Lemuel walk up to Nephi and the bindings disappear. Nephi has red wrists. He takes prayer stance
 
 1 Nephi 18:16
 I did look unto my God, and I did praise him all the day long; and I did not murmur against the Lord because of mine afflictions.
 
-Checks on wife 
-Checks on Mother, who is in bed very ill 
-Checks on little brothers 
-Check on Liahona, Nephi script-prays which makes the Liahona start to work again and the winds die down and the rain stops and the screen gets lighter and the swaying stops. Steer the ship to the right way again 
+Quest: Check on family
+Goal: Downstairs
+
+Nephi’s Wife: Nephi! You’re free!
+
+Nephi’s Wife is near the bottom of the stairs and walks to him quickly. Stands very near (maybe ignore collisions so they can look like they’re hugging).
+
+Wait 2 seconds
+
+Nephi’s Wife: The babies aren’t sleeping, and your Mother and Father are very sick.
+Nephi: I’ll check on them now.
+
+Async - Nephi’s wife walks over to the babies
+
+Quest: Check on Lehi
+Goal: Lehi
+
+Lehi: It is good to see you my son. We may survive this storm now.
+
+Quest: Check on Sariah
+Goal: Sariah
+
+Sariah: Nephi. I wasn’t sure if I’d see you again. I hope to see the promised land, but I’m not sure if I will.
+
+Nephi: Mother, Father. I love you both. I’ll go try to right the ship.
+
+Quest: Check the Liahona
+Goal: Liahona - right side
+
+Nephi script-prays at the raised stern area near the Liahona which makes the Liahona start to work again and the winds die down and the rain stops and the screen gets lighter and the swaying stops.
+
+Quest: Steer the ship to the right way again
+Goal: Steering Wheel straight
 
 1 Nephi 18:22
 And it came to pass that I, Nephi, did guide the ship, that we sailed again towards the promised land.
 
-1 Nephi 18:23 
+Nephi: The storm has tossed around our food. I should put it back in the crates.
+
+Quest: Clean up the bananas
+Goal: Pick up 3 bananas and put in the crate.
+NOTE: Repeat the similar quest for other fruit on the deck, as well as the ropes. After each successful quest, have someone come up on deck and stand looking over the edge, as if they feel more safe to move about again.
+
+Fade Out, “Many days later…”
+
+1 Nephi 18:23
 And it came to pass that after we had sailed for the space of many days we did arrive at the promised land;
+
+Fade In.
 
 Ship arrives near land, after passing several small islands. Stops and sail moves up. Gangplank appears.
 
-1 Nephi 18:23 
+1 Nephi 18:23
 and we went forth upon the land, and did pitch our tents; and we did call it the promised land.
 
 Find a good camping spot similar to what was seen in the vision. winding stream meeting the ocean, maybe with some kind of layering and semitransparent water.
 Grab some food and firewood :)
 
-Pray Sleep, fade out and in 
+Pray Sleep, fade out and in
 
-1 Nephi 18:24 
+1 Nephi 18:24
 And it came to pass that we did begin to till the earth, and we began to plant seeds; yea, we did put all our seeds into the earth, which we had brought from the land of Jerusalem.
 
 Show toddlers and young children around camp.
 
-Till the earth 
-Plant seeds 
-All the seeds 
+Till the earth
+Plant seeds
+All the seeds
 
-Many days later... 
+Many days later...
 
-1 Nephi 18:24 
+1 Nephi 18:24
 And it came to pass that they did grow exceedingly; wherefore, we were blessed in abundance.
 
 Harvest some of the plants
@@ -120,37 +305,37 @@ Many days later...
 1 Nephi 18:25
 And it came to pass that we did find upon the land of promise, as we journeyed in the wilderness, that there were beasts in the forests of every kind, both the cow and the ox, and the ass and the horse, and the goat and the wild goat, and all manner of wild animals, which were for the use of men. And
 
-Animal Multiquest: 
+Animal Multiquest:
 Find a cow for Lemuel in the forest
 Find a donkey for Lehi in the forest
-Find a goat for Sam in the forest 
+Find a goat for Sam in the forest
 
-1 Nephi 18:25 
+1 Nephi 18:25
 And we did find all manner of ore, both of gold, and of silver, and of copper.
 
 Ore Multiquest:
-Find silver for Laman 
+Find silver for Laman
 Find copper for Zoram
-Find gold for Nephi's record 
+Find gold for Nephi's record
 
-1 Nephi 19:1 
+1 Nephi 19:1
 And it came to pass that the Lord commanded me, wherefore I did make plates of ore that I might engraven upon them the record of my people.
 
 Mix ore and craft plates for the record
 
-1 Nephi 19:1 
+1 Nephi 19:1
 upon the plates which I made I did engraven the record of my father, and also our journeyings in the wilderness, and the prophecies of my father; and also many of mine own prophecies
 
-1 Nephi 19:4 
+1 Nephi 19:4
 these plates should be handed down from one generation to another, or from one prophet to another,
 
 1 Nephi 19:5-6
 this I do that the more sacred things may be kept for the knowledge of my people.
 Nevertheless, I do not write anything upon plates save it be that I think it be sacred.
 
-Show new plates next to brass plates. 
+Show new plates next to brass plates.
 Nephi reads scriptures to his family at night
-Brothers ask what the scriptures mean, as they don't understand 
+Brothers ask what the scriptures mean, as they don't understand
 Nephi and Lehi testify, family prayer
 
 Awake, harvest, till, plant more seeds, explore. Collect fruit.
@@ -161,7 +346,7 @@ Lehi says Jerusalem has been destroyed
 2 Nephi 1:5,7
 But, said he, notwithstanding our afflictions, we have obtained a land of promise, a land which is choice above all other lands; ... Yea, the Lord hath covenanted this land unto me, and to my children forever, ... if it so be that they shall serve him according to the commandments
 
-2 Nephi 1:20 
+2 Nephi 1:20
 [The Lord] hath said that: Inasmuch as ye shall keep my commandments ye shall prosper in the land; but inasmuch as ye will not keep my commandments ye shall be cut off from my presence.
 
 2 Nephi 1:24,28
@@ -181,17 +366,17 @@ Similar funeral, bury Lehi next to Sariah, lots of flowers
 
 Nephi speaks at campfire that night, about how they had good parents who followed the Lord and we should too.
 
-Next day, Brothers speak badly to Nephi and push him. 
+Next day, Brothers speak badly to Nephi and push him.
 They say they want to rule and they should be in charge
-Nephi goes to the forest to pray, sees vision of environmental change 
+Nephi goes to the forest to pray, sees vision of environmental change
 
-2 Nephi 5:5 
+2 Nephi 5:5
 And it came to pass that the Lord did warn me, that I, Nephi, should depart from them and flee into the wilderness, and all those who would go with me.
 
 Gather tents, food, animals, seeds, tools, ore; have Zoram, Sam, Jacob and Joseph help.
 Travel further than before possible, due to environmental change
 
-Sleep for the night. 
+Sleep for the night.
 Minigame set up tents?
 Family prayer, sleep.
 
@@ -206,22 +391,22 @@ Show 'Nephi' sign. :)
 
 Plant fields, build fences for animals
 
-Many days later... 
+Many days later...
 
 Animals multiply, fields ready for harvest
-Show records and sword of Laban and Liahona 
+Show records and sword of Laban and Liahona
 Copy Sword of Laban with Wood and Ore
 
-Minigame choose which buildings to build in which locations in the town 
+Minigame choose which buildings to build in which locations in the town
 
-Collect Iron, Copper, Gold, Silver, and smelt Steel and Brass. - All easy to find in local outcropping 
+Collect Iron, Copper, Gold, Silver, and smelt Steel and Brass. - All easy to find in local outcropping
 
 Nephi announces building of Temple
 
-Build fancy things for the temple with ore 
-Find beautiful wood for the temple 
-Find beautiful stone for the temple 
-Have everyone busy in town and fields and buildings 
+Build fancy things for the temple with ore
+Find beautiful wood for the temple
+Find beautiful stone for the temple
+Have everyone busy in town and fields and buildings
 
 2 Nephi 5:16
 And I, Nephi, did build a temple; and I did construct it after the manner of the temple of Solomon save it were not built of so many precious things; and the workmanship thereof was exceedingly fine.
@@ -234,18 +419,14 @@ And it came to pass that we lived after the manner of happiness.
 
 Fade out after Temple is complete.
 
-Years later... 
+Years later...
 
 2 Nephi 5:30
 And it came to pass that the Lord God said unto me: Make other plates; and thou shalt engraven many things upon them which are good in my sight, for the profit of thy people.
 
-Make more plates of ore to write on 
+Make more plates of ore to write on
 
-2 Nephi 5:32 
+2 Nephi 5:32
 And I engraved that which is pleasing unto God.
 
 Nephi: Maybe someday, this record will be read by millions of people, and it will help them grow closer to the Lord. They will learn about my family and our trials and see how much the Lord helped us. The teachings of my father will help them understand the plan God has for his children, and they will believe that Jesus Christ is their loving brother. I hope and pray that happens.
-
-
-
-

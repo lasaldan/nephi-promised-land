@@ -16,8 +16,8 @@ the full write-ups of its rope, saw and nail boards. They are good patterns,
 and some of them come back here reskinned.
 
 **Status:** Liahona steering (`steer`), the held prayer, gold panning
-(`pan`) and the lamps at dusk are built. Everything else is a decision, not
-code yet.
+(`pan`), the lamps at dusk and tidying the deck after the storm are built.
+Everything else is a decision, not code yet.
 
 ---
 
@@ -51,11 +51,11 @@ They are in `board.config` before `reset()`.
 
 | Beat | Decision | Kind |
 |---|---|---|
-| Steer by the Liahona | **Built** (`steer`). See below. Played before the storm and again after it. | board |
+| Steer by the Liahona | **Built** (`steer`). See below. Played before the storm (`ship_at_sea`) and again after it (`ship_loosed`). | board |
 | Lamps at dusk | **Built** (`ship_dusk`). Nephi takes his fire stones off the honey crate below deck (`FireStones`, a `Collectable`), Use by each of the three upper-deck lanterns (`ShipLantern`) strikes a light with the forge's whoosh, and he sets the stones back on the crate. | world quest |
 | Tend Mother | Words of comfort: Nephi sits on the bed or the floor beside her and brings her things. No board. | world quest |
-| Prayer that calms the storm | **Built.** The existing pray button, held. See below. | tweak |
-| Tidy the deck after the storm | Find the fruit scattered about the ship, some hidden behind things so it is tricky to see, and put each into its correct bin. | world quest |
+| Prayer that calms the storm | **Built** (`ship_loosed`). The existing pray button, held. See below. | tweak |
+| Tidy the deck after the storm | **Built** (`ship_tidy`). The storm leaves fruit, loose ropes and puddles on the upper deck (`StormMess` under Ship/Upper, `world/props/storm_mess.tscn`), some fruit half hidden behind things. In four rounds Nephi picks up three bananas, three apples and three oranges, each put back in its own crate at the bow, then three loose ropes, coiled at the foot of the mast. Prayer for guidance points to the nearest one left. After each round someone comes up from the hold to look out over the rail. | world quest |
 | Furl / raise the sail on arrival | Maybe. Hand over hand on the rope, and the sail rises a frame with each pull. Skip it if the hands are too much art; a prototype would show whether it is worth it. | board (maybe) |
 
 ### First camp

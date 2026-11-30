@@ -12,7 +12,13 @@ const TEXT := {
 	"1_nephi_18_12": "And it came to pass that after they had bound me insomuch that I could not move, the compass, which had been prepared of the Lord, did cease to work.\n\n[right][i]1 Nephi 18:12[/i][/right]",
 	"1_nephi_18_13": "Wherefore, they knew not whither they should steer the ship,\n\n[right][i]1 Nephi 18:13[/i][/right]",
 	"1_nephi_18_13_storm": "insomuch that there arose a great storm, yea, a great and terrible tempest, and we were driven back upon the waters for the space of three days;\n\n[right][i]1 Nephi 18:13[/i][/right]",
-	# "1_nephi_18_23": "And it came to pass that after we had sailed for the space of many days we did arrive at the promised land. (1 Nephi 18:23)",
+	"1_nephi_18_17": "Now my father, Lehi, had said many things unto them, and also unto the sons of Ishmael; but, behold, they did breathe out much threatenings against anyone that should speak for me;\n\n[right][i]1 Nephi 18:17[/i][/right]",
+	"1_nephi_18_13_frightened": "They began to be frightened exceedingly lest they should be drowned in the sea; nevertheless they did not loose me.\n\n[right][i]1 Nephi 18:13[/i][/right]",
+	"1_nephi_18_15_swallowed": "And it came to pass that we were about to be swallowed up in the depths of the sea.\n\n[right][i]1 Nephi 18:15[/i][/right]",
+	"1_nephi_18_15_loosed": "And after we had been driven back upon the waters for the space of four days, my brethren began to see that the judgments of God were upon them, and that they must perish save that they should repent of their iniquities; wherefore, they came unto me, and loosed the bands which were upon my wrists, ... and also mine ankles.\n\n[right][i]1 Nephi 18:15[/i][/right]",
+	"1_nephi_18_16": "I did look unto my God, and I did praise him all the day long; and I did not murmur against the Lord because of mine afflictions.\n\n[right][i]1 Nephi 18:16[/i][/right]",
+	"1_nephi_18_22": "And it came to pass that I, Nephi, did guide the ship, that we sailed again towards the promised land.\n\n[right][i]1 Nephi 18:22[/i][/right]",
+	"1_nephi_18_23": "And it came to pass that after we had sailed for the space of many days we did arrive at the promised land;\n\n[right][i]1 Nephi 18:23[/i][/right]",
 }
 
 # A key returns its text in the current language: the translation whose

@@ -5,7 +5,8 @@ class_name Captions
 # res://voice/narrator/<key>.mp3 (made by tools/voice/generate.py).
 # Keep each entry on one line so tools/voice/build_manifest.py can read it.
 const TEXT := {
-	# "many_days_later": "Many days later...",
+	"days_later": "Days later...",
+	"many_days_later": "Many days later...",
 	"many_sleepless_nights_later": "Many days and sleepless nights later...",
 }
 

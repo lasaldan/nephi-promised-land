@@ -262,6 +262,132 @@ msgctxt "I_M_IN_CHARGE_NOW_KEEP_THE_SHI_8E36FC"
 msgid "I'm in charge now. Keep the ship going straight."
 msgstr ""
 
+#. lehi in ~ storm_lehi_pleads
+#: story/main.dialogue:114
+msgctxt "MY_SONS_THIS_IS_NOT_HOW_YOU_SH_71CAD0"
+msgid "My sons, this is not how you should treat your brother. You know he is a good man."
+msgstr ""
+
+#. laman in ~ storm_lehi_pleads
+#: story/main.dialogue:115
+msgctxt "HE_IS_TRYING_TO_BE_A_LEADER_OV_71924C"
+msgid "He is trying to be a leader over us all, even you!"
+msgstr ""
+
+#. lehi in ~ storm_lehi_pleads
+#: story/main.dialogue:116
+msgctxt "PLEASE_YOUR_MOTHER_IS_NOT_WELL_74875C"
+msgid "Please, your mother is not well. This storm is making her even more sick. Release Nephi so the Lord will end this storm."
+msgstr ""
+
+#. laman in ~ storm_lehi_pleads
+#: story/main.dialogue:117
+msgctxt "I_WON_T_I_M_IN_CHARGE_NOW_DEBFCB"
+msgid "I won't. I'm in charge now."
+msgstr ""
+
+#. ishmael_daughter_5 in ~ storm_wife_pleads
+#: story/main.dialogue:121
+msgctxt "LAMAN_LEMUEL_BROTHERS_PLEASE_R_A0EECA"
+msgid "Laman, Lemuel. Brothers, please release my husband. The babies are sick, your mother Sariah is sick, and your father Lehi is sick."
+msgstr ""
+
+#. laman in ~ storm_wife_pleads
+#: story/main.dialogue:122
+msgctxt "NO_I_WILL_NOT_UNTIE_HIM_I_M_IN_0E733A"
+msgid "No. I will not untie him. I'm in charge now. Get below and stay there. And tell everyone else to stay there, too."
+msgstr ""
+
+#. lemuel in ~ storm_brothers_afraid
+#: story/main.dialogue:126
+msgctxt "LAMAN_THE_STORM_IS_GETTING_PRE_DA2220"
+msgid "Laman, the storm is getting pretty bad. Could the storm be upon us because of what we did to Nephi?"
+msgstr ""
+
+#. laman in ~ storm_brothers_afraid
+#: story/main.dialogue:127
+msgctxt "I_DON_T_KNOW_LEMUEL_BUT_I_M_TH_53C36A"
+msgid "I don't know Lemuel, but I'm the oldest, so I should be in charge, not him."
+msgstr ""
+
+#. laman in ~ storm_brothers_afraid
+#: story/main.dialogue:128
+msgctxt "WE_LL_KEEP_SAILING_AND_HOPE_TO_6C0410"
+msgid "We'll keep sailing and hope to get through the storm."
+msgstr ""
+
+#. ishmael_son_1 in ~ storm_son_fears
+#: story/main.dialogue:132
+msgctxt "LAMAN_THIS_STORM_IS_SO_BIG_I_F_37C246"
+msgid "Laman, this storm is so big. I fear we will all drown here."
+msgstr ""
+
+#. laman in ~ storm_son_fears
+#: story/main.dialogue:133
+msgctxt "WHAT_CAN_WE_DO_OTHER_THAN_KEEP_B8C72D"
+msgid "What can we do, other than keep going?"
+msgstr ""
+
+#. ishmael_son_1 in ~ storm_son_fears
+#: story/main.dialogue:134
+msgctxt "WE_COULD_UNTIE_NEPHI_17C644"
+msgid "We could untie Nephi."
+msgstr ""
+
+#. laman in ~ storm_son_fears
+#: story/main.dialogue:135
+msgctxt "WE_CAN_T_HE_LL_TRY_TO_RULE_OVE_38273A"
+msgid "We can't! He'll try to rule over us again!"
+msgstr ""
+
+#. lemuel in ~ storm_son_fears
+#: story/main.dialogue:136
+msgctxt "MAYBE_THAT_S_BETTER_THAN_US_AN_B3018E"
+msgid "Maybe that's better than us and our families drowning."
+msgstr ""
+
+#. ishmael_daughter_5 in ~ loosed_wife_free
+#: story/main.dialogue:140
+msgctxt "NEPHI_YOU_RE_FREE_4B8A50"
+msgid "Nephi! You're free!"
+msgstr ""
+
+#. ishmael_daughter_5 in ~ loosed_wife_babies
+#: story/main.dialogue:144
+msgctxt "THE_BABIES_AREN_T_SLEEPING_AND_868EFC"
+msgid "The babies aren't sleeping, and your Mother and Father are very sick."
+msgstr ""
+
+#. nephi in ~ loosed_wife_babies
+#: story/main.dialogue:145
+msgctxt "I_LL_CHECK_ON_THEM_NOW_11CB90"
+msgid "I'll check on them now."
+msgstr ""
+
+#. lehi in ~ loosed_lehi
+#: story/main.dialogue:149
+msgctxt "IT_IS_GOOD_TO_SEE_YOU_MY_SON_W_00D16C"
+msgid "It is good to see you my son. We may survive this storm now."
+msgstr ""
+
+#. sariah in ~ loosed_sariah
+#: story/main.dialogue:153
+msgctxt "NEPHI_I_WASN_T_SURE_IF_I_D_SEE_4E7BD6"
+msgid "Nephi. I wasn't sure if I'd see you again. I hope to see the promised land, but I'm not sure if I will."
+msgstr ""
+
+#. nephi in ~ loosed_sariah
+#: story/main.dialogue:154
+msgctxt "MOTHER_FATHER_I_LOVE_YOU_BOTH_90A212"
+msgid "Mother, Father. I love you both. I'll go try to right the ship."
+msgstr ""
+
+#. nephi in ~ tidy_food
+#: story/main.dialogue:158
+msgctxt "THE_STORM_HAS_TOSSED_AROUND_OU_7E02C5"
+msgid "The storm has tossed around our food. I should put it back in the crates."
+msgstr ""
+
 #. the name over narrator's lines
 #: characters/cast.gd
 msgctxt "dialogue"
@@ -388,11 +514,103 @@ msgctxt "quest_speak_with_brothers"
 msgid "Speak with Laman and Lemuel"
 msgstr ""
 
-#. %d is how many are left
+#. quest plaque
+#: story/text/quests.gd:21
+msgctxt "quest_check_on_family"
+msgid "Check on your family below deck"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:22
+msgctxt "quest_check_on_lehi"
+msgid "Check on Lehi"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:23
+msgctxt "quest_check_on_sariah"
+msgid "Check on Sariah"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:24
+msgctxt "quest_check_liahona"
+msgid "Check the Liahona"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:25
+msgctxt "quest_pray_at_liahona"
+msgid "Hold the pray button and pray"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:26
+msgctxt "quest_steer_again"
+msgid "Steer the ship the right way again"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:27
+msgctxt "quest_bananas_to_crate"
+msgid "Put the bananas back in their crate"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:28
+msgctxt "quest_apples_to_crate"
+msgid "Put the apples back in their crate"
+msgstr ""
+
+#. quest plaque
 #: story/text/quests.gd:29
+msgctxt "quest_oranges_to_crate"
+msgid "Put the oranges back in their crate"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:30
+msgctxt "quest_ropes_to_mast"
+msgid "Coil the ropes by the mast"
+msgstr ""
+
+#. %d is how many are left
+#: story/text/quests.gd:39
 msgctxt "quest_lamps_left"
 msgid "Light %d more upper lamp"
 msgid_plural "Light %d more upper lamps"
+msgstr[0] ""
+msgstr[1] ""
+
+#. %d is how many are left
+#: story/text/quests.gd:40
+msgctxt "quest_bananas_left"
+msgid "Pick up %d more banana"
+msgid_plural "Pick up %d more bananas"
+msgstr[0] ""
+msgstr[1] ""
+
+#. %d is how many are left
+#: story/text/quests.gd:41
+msgctxt "quest_apples_left"
+msgid "Pick up %d more apple"
+msgid_plural "Pick up %d more apples"
+msgstr[0] ""
+msgstr[1] ""
+
+#. %d is how many are left
+#: story/text/quests.gd:42
+msgctxt "quest_oranges_left"
+msgid "Pick up %d more orange"
+msgid_plural "Pick up %d more oranges"
+msgstr[0] ""
+msgstr[1] ""
+
+#. %d is how many are left
+#: story/text/quests.gd:43
+msgctxt "quest_ropes_left"
+msgid "Pick up %d more loose rope"
+msgid_plural "Pick up %d more loose ropes"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -444,8 +662,62 @@ msgctxt "1_nephi_18_13_storm"
 msgid "insomuch that there arose a great storm, yea, a great and terrible tempest, and we were driven back upon the waters for the space of three days;\n\n[right][i]1 Nephi 18:13[/i][/right]"
 msgstr ""
 
+#. verse: use the official translation of the Book of Mormon; [right][i]...[/i][/right] is the reference
+#: story/text/scriptures.gd:15
+msgctxt "1_nephi_18_17"
+msgid "Now my father, Lehi, had said many things unto them, and also unto the sons of Ishmael; but, behold, they did breathe out much threatenings against anyone that should speak for me;\n\n[right][i]1 Nephi 18:17[/i][/right]"
+msgstr ""
+
+#. verse: use the official translation of the Book of Mormon; [right][i]...[/i][/right] is the reference
+#: story/text/scriptures.gd:16
+msgctxt "1_nephi_18_13_frightened"
+msgid "They began to be frightened exceedingly lest they should be drowned in the sea; nevertheless they did not loose me.\n\n[right][i]1 Nephi 18:13[/i][/right]"
+msgstr ""
+
+#. verse: use the official translation of the Book of Mormon; [right][i]...[/i][/right] is the reference
+#: story/text/scriptures.gd:17
+msgctxt "1_nephi_18_15_swallowed"
+msgid "And it came to pass that we were about to be swallowed up in the depths of the sea.\n\n[right][i]1 Nephi 18:15[/i][/right]"
+msgstr ""
+
+#. verse: use the official translation of the Book of Mormon; [right][i]...[/i][/right] is the reference
+#: story/text/scriptures.gd:18
+msgctxt "1_nephi_18_15_loosed"
+msgid "And after we had been driven back upon the waters for the space of four days, my brethren began to see that the judgments of God were upon them, and that they must perish save that they should repent of their iniquities; wherefore, they came unto me, and loosed the bands which were upon my wrists, ... and also mine ankles.\n\n[right][i]1 Nephi 18:15[/i][/right]"
+msgstr ""
+
+#. verse: use the official translation of the Book of Mormon; [right][i]...[/i][/right] is the reference
+#: story/text/scriptures.gd:19
+msgctxt "1_nephi_18_16"
+msgid "I did look unto my God, and I did praise him all the day long; and I did not murmur against the Lord because of mine afflictions.\n\n[right][i]1 Nephi 18:16[/i][/right]"
+msgstr ""
+
+#. verse: use the official translation of the Book of Mormon; [right][i]...[/i][/right] is the reference
+#: story/text/scriptures.gd:20
+msgctxt "1_nephi_18_22"
+msgid "And it came to pass that I, Nephi, did guide the ship, that we sailed again towards the promised land.\n\n[right][i]1 Nephi 18:22[/i][/right]"
+msgstr ""
+
+#. verse: use the official translation of the Book of Mormon; [right][i]...[/i][/right] is the reference
+#: story/text/scriptures.gd:21
+msgctxt "1_nephi_18_23"
+msgid "And it came to pass that after we had sailed for the space of many days we did arrive at the promised land;\n\n[right][i]1 Nephi 18:23[/i][/right]"
+msgstr ""
+
+#. caption on black
+#: story/text/captions.gd:8
+msgctxt "days_later"
+msgid "Days later..."
+msgstr ""
+
 #. caption on black
 #: story/text/captions.gd:9
+msgctxt "many_days_later"
+msgid "Many days later..."
+msgstr ""
+
+#. caption on black
+#: story/text/captions.gd:10
 msgctxt "many_sleepless_nights_later"
 msgid "Many days and sleepless nights later..."
 msgstr ""

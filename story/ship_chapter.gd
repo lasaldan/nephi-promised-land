@@ -91,6 +91,26 @@ const BABY_CRY_PATHS: Array[String] = ["res://audio/sfx/baby_cry_1.ogg",
 	"res://audio/sfx/baby_cry_2.ogg", "res://audio/sfx/baby_cry_3.ogg"]
 const BABY_FUSS_RARELY := Vector2(90, 200)
 const BABY_FUSS_DANCING := Vector2(6, 14)
+# Through the storm they hardly stop: another cry a moment after the last.
+const BABY_FUSS_STORM := Vector2(0.5, 2.5)
+
+# The storm (ship_bound to ship_loosed): rain and wind from the bow, a little
+# fog, lightning now and then, the sea at its roughest, and the ship driven
+# back off its course. Its timbers groan louder (CREAK_DB_STORM) than in
+# fair weather (CREAK_DB_CALM, the Creaking zone's own volume in world.tscn).
+const STORM_RAIN := 0.85
+const STORM_WIND := -90.0
+const STORM_FOG := 0.25
+const STORM_LIGHTNING_EVERY := 9.0
+const DRIVEN_BACK_HEADING := -6.0
+const CREAK_DB_CALM := -12.0
+const CREAK_DB_STORM := -1.0
+# The Liahona's brass gone dull while it does not work.
+const LIAHONA_DEAD := Color(0.55, 0.55, 0.62)
+
+# Where Nephi is bound to the mast, his back to it, facing down (the Ship's
+# pixels).
+const MAST_SPOT := Vector2(320, 154)
 
 # Feet stomping on the deck under the music: two short loops cut from
 # stomping_dance.wav (a lighter one from 0:44.7, a heavier one from 2:06.9),
@@ -144,6 +164,8 @@ func setup(w):
 		npc.avoidance = false
 	give_babies_their_cry()
 	bassinets().fuss_every = BABY_FUSS_RARELY
+	creaking().volume_db = CREAK_DB_CALM
+	ship().amount = 1.0
 
 # Off the ship, the babies stop fussing.
 func end():
@@ -191,6 +213,14 @@ func bassinets() -> Bassinets:
 
 func liahona() -> Node2D:
 	return upper().get_node("Liahona") as Node2D
+
+# What the storm strews about the upper deck (world/props/storm_mess.gd).
+func storm_mess() -> StormMess:
+	return upper().get_node("StormMess") as StormMess
+
+# The groaning of the ship's timbers, heard anywhere aboard.
+func creaking() -> AmbientZone:
+	return ship().get_node("Creaking") as AmbientZone
 
 # A spot on the ship (its pixels) in world pixels, as it rocks.
 func on_ship(spot: Vector2) -> Vector2:
@@ -440,6 +470,86 @@ func slideCutsceneCamera(to: Vector2, seconds := FRAME_SLIDE_SECONDS) -> void:
 	tween.tween_property(camera, "position", to, seconds)
 	await tween.finished
 
+# --- The storm ---
+
+# The storm at its height, at once, for a setup behind a black screen: rain,
+# wind, fog and lightning, the roughest sea, the ship driven off course and
+# groaning, the babies crying, and the Liahona dull.
+func storm_at_once() -> void:
+	world.rain.wind = STORM_WIND
+	world.rain.intensity = STORM_RAIN
+	world.rain.lightning_every = STORM_LIGHTNING_EVERY
+	world.fog.density = STORM_FOG
+	ship().set_sea(1.0, 0.0)
+	ship().set_heading(DRIVEN_BACK_HEADING, 0.0)
+	creaking().volume_db = CREAK_DB_STORM
+	bassinets().fuss_every = BABY_FUSS_STORM
+	liahona().modulate = LIAHONA_DEAD
+
+# Fair weather at once: no rain, fog or lightning, a calm sea, on course.
+func calm_at_once() -> void:
+	world.rain.intensity = 0.0
+	world.rain.lightning_every = 0.0
+	world.fog.density = 0.0
+	ship().set_sea(0.0, 0.0)
+	ship().set_heading(0.0, 0.0)
+	creaking().volume_db = CREAK_DB_CALM
+	liahona().modulate = Color.WHITE
+
+# The ship's timbers groan louder or softer, over seconds.
+func set_creaking(db: float, seconds := 3.0) -> void:
+	var tween: Tween = world.create_tween()
+	tween.tween_property(creaking(), "volume_db", db, seconds)
+	await tween.finished
+
+# The ship pitches harder (or eases back, at 1), over seconds: the whole sway
+# scaled up on top of the storm (ShipSway.amount).
+func heave(amount: float, seconds := 3.0) -> void:
+	var tween: Tween = world.create_tween().set_trans(Tween.TRANS_SINE)
+	tween.tween_property(ship(), "amount", amount, seconds)
+	await tween.finished
+
+# Below decks through the storm and just after it: Sariah and Lehi sick in
+# their bunks, the rest sitting it out on their bunks or the floor, Nephi's
+# wife and Sam's wife at the cribs with the babies. Chapters change a few.
+const TENDING := {
+	"ishmael_daughter_5": Vector2(462, 130),
+	"ishmael_daughter_3": Vector2(500, 128),
+}
+
+func storm_hold() -> Dictionary:
+	var plan := {
+		"sariah": {"bed": "BunkNorth5", "berth": BunkBed.BOTTOM, "awake": true},
+		"sister_2": {"bed": "BunkNorth5", "berth": BunkBed.TOP, "awake": true},
+		"lehi": {"bed": "BunkNorth4", "berth": BunkBed.BOTTOM, "awake": true},
+		"ishmael_wife": {"bunk_edge": "BunkNorth1"},
+		"ishmael_daughter_1": {"bunk_edge": "BunkNorth2"},
+		"joseph": {"bed": "BunkNorth2", "berth": BunkBed.TOP, "awake": true},
+		"jacob": {"bed": "BunkNorth3", "berth": BunkBed.TOP, "awake": true},
+		"sam": {"deck": LOWER, "at": Vector2(300, 150), "facing": "right", "sit": true},
+		"zoram": {"deck": LOWER, "at": Vector2(336, 150), "facing": "left", "sit": true},
+		"sister_1": {"deck": LOWER, "at": Vector2(318, 176), "facing": "up", "sit": true},
+		"ishmael_son_2": {"deck": LOWER, "at": Vector2(380, 172), "facing": "left", "sit": true},
+		"ishmael_daughter_2": {"bed": "BunkSouth1", "berth": BunkBed.TOP, "awake": true},
+		"ishmael_daughter_4": {"bed": "BunkSouth5", "berth": BunkBed.TOP, "awake": true},
+	}
+	for tender in TENDING:
+		plan[tender] = tending(tender)
+	return plan
+
+# A plan entry: at the cribs, bent over the babies.
+func tending(cast_name: String) -> Dictionary:
+	return {"deck": LOWER, "at": TENDING[cast_name], "facing": "up",
+			"habit": Tend.new("up", Vector2i(2, 3), Vector2(1.0, 2.5))}
+
+# Nephi bound to the mast, as ship_bound left him: on the upper deck at
+# MAST_SPOT, facing down, the cords tight, unable to move.
+func bind_nephi() -> void:
+	disablePlayerControls()
+	place_player(UPPER, MAST_SPOT, "down")
+	getPlayer().play_idle()
+	MastBonds.tied(getPlayer())
+
 # --- Lamps ---
 
 func set_lanterns_lit(lit: bool) -> void:
@@ -520,7 +630,7 @@ func _start_stomping(spot: Vector2, fade_seconds: float) -> void:
 
 # Toward to_db over seconds, then on to another level, and so on until stopped.
 func _swell(stomp: AudioStreamPlayer2D, to_db: float, seconds: float) -> void:
-	var old := stomp.get_meta("swell", null) as Tween
+	var old := (stomp.get_meta("swell") if stomp.has_meta("swell") else null) as Tween
 	if old:
 		old.kill()
 	var tween := stomp.create_tween()
@@ -534,7 +644,7 @@ func _stop_stomping(fade_seconds: float) -> void:
 	for stomp in _stomps:
 		if not is_instance_valid(stomp) or not stomp.playing:
 			continue
-		var old := stomp.get_meta("swell", null) as Tween
+		var old := (stomp.get_meta("swell") if stomp.has_meta("swell") else null) as Tween
 		if old:
 			old.kill()
 		var tween := stomp.create_tween()
