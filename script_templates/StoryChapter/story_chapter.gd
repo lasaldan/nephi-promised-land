@@ -52,7 +52,7 @@ func setup(w):
 	var player = getPlayer()
 	player.position = Vector2(0, 0) * 32
 	player.facing = "down"
-	(world.get_node("Player/Camera") as Camera2D).reset_smoothing()
+	(world.player.get_node("Camera") as Camera2D).reset_smoothing()
 	# transient (default true): end() frees them. Pass false for people a later
 	# chapter keeps; then that later chapter must handle them already existing.
 	await spawnCharacters(characters)

@@ -7,7 +7,7 @@ class_name ShipChapter
 # aboard, placed there by hand. A chapter finds them by cast name with
 # person("lehi"), whichever deck they are on now.
 #
-# The decks are separate: Ship/Upper and Ship/Lower, each with its own physics
+# The decks are separate: Ship/Decks/Upper and Ship/Decks/Lower, each with its own physics
 # layer, z and lights (world/props/ship_stairs.gd). Nephi changes deck by
 # walking the stairs; anyone else is moved with put_on_deck(), or walked up or
 # down the stairs with climb_up() and climb_down(), which hand them from one
@@ -162,8 +162,16 @@ func setup(w):
 		var npc := person(cast_name)
 		npc.order_walks_navigate = false
 		npc.avoidance = false
+	# The babies in their cribs (land_arrival carries them ashore).
+	bassinets().left_baby = true
+	bassinets().right_baby = true
 	give_babies_their_cry()
 	bassinets().fuss_every = BABY_FUSS_RARELY
+	# The gangplank stays stowed, and the rail closed, until the ship comes
+	# to the land.
+	plank().enabled = false
+	set_gangway_open(false)
+	ship().refloat()
 	creaking().volume_db = CREAK_DB_CALM
 	ship().amount = 1.0
 
@@ -181,23 +189,37 @@ func ship() -> ShipSway:
 	return world.ship
 
 func upper() -> Node2D:
-	return world.get_node("Chapters/ShipAtSea/Ship/Upper")
+	return world.get_node("Chapters/ShipAtSea/Ship/Decks/Upper")
 
 func lower() -> Node2D:
-	return world.get_node("Chapters/ShipAtSea/Ship/Lower")
+	return world.get_node("Chapters/ShipAtSea/Ship/Decks/Lower")
 
-# Someone aboard by cast name ("lehi", "ishmael_daughter_5"), on either deck.
+# Someone from the ship by cast name ("lehi", "ishmael_daughter_5"), on
+# either deck, or ashore in the world (to_world()).
 func person(cast_name: String) -> Npc:
 	var node_name: String = PEOPLE.get(cast_name, cast_name.to_pascal_case())
-	var found := upper().get_node_or_null(node_name) as Npc
-	if found == null:
-		found = lower().get_node_or_null(node_name) as Npc
-	if found == null:
-		push_error("No one aboard named '%s'" % cast_name)
-	return found
+	for place: Node in [upper(), lower(), world]:
+		var found := place.get_node_or_null(node_name) as Npc
+		if found:
+			return found
+	push_error("No one from the ship named '%s'" % cast_name)
+	return null
 
+# Below decks is the hold; anywhere else (the upper deck, or in the world) is
+# not.
 func deck_of(npc: Npc) -> ShipStairs.Deck:
-	return UPPER if npc.get_parent() == upper() else LOWER
+	return LOWER if npc.get_parent() == lower() else UPPER
+
+# Off the ship's decks and into the world, where they stand, for good once
+# the ship is moored (ShipSway.moor()): back on the world's collision layer,
+# as anyone ashore. put_on_deck() puts them back aboard.
+func to_world(npc: Npc) -> void:
+	if npc.get_parent() == world:
+		return
+	npc.reparent(world)
+	npc.collision_layer = ShipStairs.WORLD_LAYER
+	npc.collision_mask = ShipStairs.WORLD_LAYER
+	npc.z_index = 0
 
 func bunk(bunk_name: String) -> BunkBed:
 	return lower().get_node(bunk_name) as BunkBed
@@ -214,13 +236,35 @@ func bassinets() -> Bassinets:
 func liahona() -> Node2D:
 	return upper().get_node("Liahona") as Node2D
 
+# The gangplank, run out from the north rail once they reach the land.
+func plank() -> TileMapLayer:
+	return upper().get_node("Plank") as TileMapLayer
+
+# Where the gangplank crosses the hull: the Deck tile at GANGWAY_CELL. Open,
+# it is the same tile's alternative GANGWAY_OPEN_ALT, drawn the same but
+# without its collision (world/tilesets/master_tileset.tres), so people can
+# walk out onto the plank; closed, the hull wall keeps everyone aboard.
+const GANGWAY_CELL := Vector2i(6, 1)
+const GANGWAY_OPEN_ALT := 1
+
+func set_gangway_open(open: bool) -> void:
+	var deck_tiles := upper().get_node("Deck") as TileMapLayer
+	var source_id := deck_tiles.get_cell_source_id(GANGWAY_CELL)
+	var coords := deck_tiles.get_cell_atlas_coords(GANGWAY_CELL)
+	var alt := GANGWAY_OPEN_ALT if open else 0
+	var source := deck_tiles.tile_set.get_source(source_id) as TileSetAtlasSource
+	if source == null or not source.has_alternative_tile(coords, alt):
+		push_warning("Deck %s has no alternative %d to open the gangway" % [GANGWAY_CELL, alt])
+		return
+	deck_tiles.set_cell(GANGWAY_CELL, source_id, coords, alt)
+
 # What the storm strews about the upper deck (world/props/storm_mess.gd).
 func storm_mess() -> StormMess:
 	return upper().get_node("StormMess") as StormMess
 
 # The groaning of the ship's timbers, heard anywhere aboard.
 func creaking() -> AmbientZone:
-	return ship().get_node("Creaking") as AmbientZone
+	return ship().get_node("Decks/Creaking") as AmbientZone
 
 # A spot on the ship (its pixels) in world pixels, as it rocks.
 func on_ship(spot: Vector2) -> Vector2:
@@ -301,7 +345,7 @@ func place_player(deck: ShipStairs.Deck, spot: Vector2, facing := "down") -> voi
 	player.global_position = on_ship(spot)
 	player.facing = facing
 	player.visible = true
-	(world.get_node("Player/Camera") as Camera2D).reset_smoothing()
+	(world.player.get_node("Camera") as Camera2D).reset_smoothing()
 
 # --- Walking about the ship ---
 

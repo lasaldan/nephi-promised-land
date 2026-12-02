@@ -181,7 +181,7 @@ func play():
 	await hideScroll()
 
 	# Draw back to take in the helm too.
-	startCutsceneAt(world.get_node("Player/Camera").get_screen_center_position() / 32.0, false, false)
+	startCutsceneAt(world.player.get_node("Camera").get_screen_center_position() / 32.0, false, false)
 	await slideCutsceneCamera(on_ship(HELM_VIEW), VIEW_SECONDS)
 
 	# The compass stops.

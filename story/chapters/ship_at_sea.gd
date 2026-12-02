@@ -14,7 +14,7 @@ extends ShipChapter
 
 const NEPHI_START := Vector2(3.5, 3.6)
 
-# Who is up on deck at the start (Ship/Upper in world.tscn, placed and facing
+# Who is up on deck at the start (Ship/Decks/Upper in world.tscn, placed and facing
 # there): Sam at the helm, Zoram and Ishmael's son face to face by the north
 # rail, talking, Laman and Lemuel side by side at the south rail, Nephi's
 # sister in the bow looking west, the way the ship is going. Once Nephi is
@@ -46,7 +46,7 @@ const BUNK_SITTERS := {
 	"SleepingIshmaelDaughter4": "BunkNorth4",
 }
 # ...or out of their (top) berth and sitting on the floor, facing each other
-# in the light from the grate, clear of the stairs: where (on Ship/Lower, in
+# in the light from the grate, clear of the stairs: where (on Ship/Decks/Lower, in
 # pixels) and which way they face. Npc.sit_on_floor() picks the pose for a
 # man or a woman.
 const FLOOR_SITTERS := {
@@ -54,7 +54,7 @@ const FLOOR_SITTERS := {
 	"SleepingIshmaelDaughter1": {"bunk": "BunkSouth1", "spot": Vector2(336, 150), "facing": "left"},
 }
 
-# The two boys, Jacob and Joseph (Ship/Lower), run about the hold this many
+# The two boys, Jacob and Joseph (Ship/Decks/Lower), run about the hold this many
 # tiles from where they start, which covers most of its floor.
 const KIDS_WANDER := {
 	"Jacob": 6.0,
@@ -62,25 +62,25 @@ const KIDS_WANDER := {
 }
 
 # Where on the raised stern Nephi must stand for a talk with Sam to start
-# (Ship/Upper, in pixels): beside him, above or below him, on his side of the
+# (Ship/Decks/Upper, in pixels): beside him, above or below him, on his side of the
 # wheel. Not a circle round him, which reached past the wheel onto the stern
 # steps. Keeping Nephi on Sam's side also leaves nothing between him and the
 # helm when he takes the wheel.
 const SAM_AREA := Rect2(508, 52, 56, 96)
 
-# The animal pen in the hold (Ship/Lower), in tiles: about the middle of the
+# The animal pen in the hold (Ship/Decks/Lower), in tiles: about the middle of the
 # chickens, goats and sheep, and how near Nephi must come on the lower deck.
 # The decks share the same tiles, so standing above it does not count.
 const PEN_CENTER := Vector2(16.2, 6.1)
 const PEN_REACH := 2.5
 
-# Sariah in her bunk below (Ship/Lower/SleepingSariah), awake for this
+# Sariah in her bunk below (Ship/Decks/Lower/SleepingSariah), awake for this
 # chapter, and where Nephi must stand to hand her the banana (the Ship's
 # pixels): right up at her berth, in front of her bunk (BunkNorth5, x 384 to
 # 448, front edge at y 112), not in front of the next bunk or the bassinets.
 const SARIAH_AREA := Rect2(388, 108, 48, 22)
 
-# The banana crate upstairs (Ship/Upper/BananaBox, a FruitPickup in PICK
+# The banana crate upstairs (Ship/Decks/Upper/BananaBox, a FruitPickup in PICK
 # mode, so the crate stays). It is offered only during that quest.
 const BANANA := "Banana"
 
@@ -94,7 +94,7 @@ const DRIFT_SECONDS := 8.0
 const FOG_WISPS_MAX := 0.2
 const FOG_WISPS_SECONDS := Vector2(3.0, 6.0)
 
-# At the helm, on Ship/Upper in pixels: where Sam stands to steer (and Nephi
+# At the helm, on Ship/Decks/Upper in pixels: where Sam stands to steer (and Nephi
 # while he takes the wheel), where Sam steps aside to meanwhile, and where
 # Nephi steps back to after.
 const HELM_SPOT := Vector2(520, 96)
@@ -116,9 +116,9 @@ func setup(w):
 	disablePlayerControls()
 	var player = getPlayer()
 	player.set_deck(ShipStairs.Deck.UPPER)
-	player.position = NEPHI_START * 32
+	player.global_position = NEPHI_START * 32
 	player.facing = "down"
-	(world.get_node("Player/Camera") as Camera2D).reset_smoothing()
+	(world.player.get_node("Camera") as Camera2D).reset_smoothing()
 	(_upper().get_node("Sam") as Npc).set_habit(Tend.new("left"))
 	_sariah().pose("lie", "left")
 	_sit_people_up()
@@ -197,7 +197,7 @@ func play():
 	await fade_out_and_hold()
 
 func _lower() -> Node2D:
-	return world.get_node("Chapters/ShipAtSea/Ship/Lower")
+	return world.get_node("Chapters/ShipAtSea/Ship/Decks/Lower")
 
 # BUNK_SITTERS onto their bunk's edge, FLOOR_SITTERS out of bed onto the floor.
 func _sit_people_up() -> void:
@@ -218,7 +218,7 @@ func _sariah() -> Npc:
 	return _lower().get_node("SleepingSariah") as Npc
 
 func _upper() -> Node:
-	return world.get_node("Chapters/ShipAtSea/Ship/Upper")
+	return world.get_node("Chapters/ShipAtSea/Ship/Decks/Upper")
 
 # Not awaited, so the story goes on while they hold: the timer calls straight
 # into each person instead. Pausing (the menu) pauses it too.

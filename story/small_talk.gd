@@ -128,7 +128,7 @@ func free_to_remark() -> bool:
 	return player.controls_enabled and not player.menu_open and not player.prayer.praying
 
 func _player() -> Node2D:
-	return get_parent().get_node("Player")
+	return get_tree().get_first_node_in_group("player") as Node2D
 
 func _on_dialogue_started(_resource: DialogueResource) -> void:
 	_balloons_open += 1

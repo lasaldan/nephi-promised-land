@@ -4,7 +4,7 @@ extends ShipChapter
 # the helm and tells him he has done well. The sun goes down, and Sam asks
 # him to light the three lamps on the upper deck. Nephi takes his fire stones
 # from the honey crate in the hold, goes up and strikes a light at each lamp
-# (each a ShipLantern under Ship/Upper), then sets them back on the crate,
+# (each a ShipLantern under Ship/Decks/Upper), then sets them back on the crate,
 # beside Lehi's bunk. Lehi calls everyone up,
 # and the whole family gathers at the bow, Nephi too, where Lehi speaks to
 # them and asks Sam to pray. Their arms folded, it fades out into the night.

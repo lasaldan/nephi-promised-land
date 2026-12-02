@@ -303,7 +303,7 @@ func getFlag(key: String, default: Variant = null) -> Variant:
 	return StoryState.get_flag(key, default)
 
 func getPlayer() -> Node2D:
-	return world.get_node("Player")
+	return world.player
 
 # A spawned character by the name used in a characters list ("lehi",
 # "sister_1") or by node name ("Lehi", "Sister1"). Repeats are numbered in
@@ -336,7 +336,7 @@ func show_dialogue(title: String, extra_game_states: Array = [], fade_out: float
 	var small_talk := world.get_node_or_null("SmallTalk") as SmallTalk
 	if small_talk:
 		await small_talk.wait_until_done()
-	var player = world.get_node("Player")
+	var player = world.player
 	player.play_idle()
 	world.get_tree().call_group("npcs", "pause_for_dialogue", true)
 	var resource = load("res://story/main.dialogue")
@@ -459,11 +459,11 @@ func waitForHeldPrayer(seconds: float = 4.0, on_progress: Callable = Callable())
 		prayer.held_progress.disconnect(on_progress)
 
 func _prayer() -> Prayer:
-	var player = world.get_node_or_null("Player")
+	var player = world.get("player")
 	return player.prayer if player else null
 
 func _setPlayerControls(enabled: bool) -> void:
-	var player = world.get_node("Player")
+	var player = world.player
 	player.controls_enabled = enabled
 	if enabled:
 		# A cutscene pose should not outlive the cutscene.
@@ -540,7 +540,7 @@ func recenterCamera() -> void:
 	await _slide_camera(Vector2.ZERO)
 
 func _slide_camera(offset: Vector2) -> void:
-	var camera := world.get_node("Player/Camera") as Camera2D
+	var camera := world.player.get_node("Camera") as Camera2D
 	var tween: Tween = world.create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(camera, "offset", offset, FRAME_SLIDE_SECONDS)
 	await tween.finished
@@ -731,7 +731,7 @@ func setShipHeading(degrees: float, seconds: float = 3.0) -> void:
 # Call with no names to allow nothing. Clears any setPickupLimit().
 #   setPickupList("Apple", "Banana")
 func setPickupList(...item_names: Array) -> void:
-	var player = world.get_node("Player")
+	var player = world.player
 	player.pickup_list.assign(item_names)
 	player.pickup_limit = 0
 
@@ -740,10 +740,10 @@ func setPickupList(...item_names: Array) -> void:
 #   setPickupList("Log")
 #   setPickupLimit(3)
 func setPickupLimit(count: int) -> void:
-	world.get_node("Player").pickup_limit = count
+	world.player.pickup_limit = count
 
 func emptyBackpack() -> void:
-	world.get_node("Player").empty_inventory()
+	world.player.empty_inventory()
 
 # Wait until the player puts an item in the backpack, and return it. With a
 # name, keep waiting until that item is picked up and ignore the others.
@@ -765,7 +765,7 @@ func waitForItemAdded(item_name: String = "") -> InventoryItem:
 #   await waitForPlayerNear(lehi)
 #   await waitForPlayerNear(lehi, 1.5, "return_fruit")
 func waitForPlayerNear(target: Node2D, tiles: float = 1.0, quest_id: String = "") -> void:
-	var player := world.get_node("Player") as Node2D
+	var player := world.player as Node2D
 	var reach := tiles * 32.0
 	var guidance := setGuidance(target)
 	while is_instance_valid(target) and player.global_position.distance_to(target.global_position) > reach:
@@ -778,7 +778,7 @@ func waitForPlayerNear(target: Node2D, tiles: float = 1.0, quest_id: String = ""
 # just in front of a prop that is drawn as tiles and has no node to follow.
 #   await waitForPlayerAt(Vector2(4.5, 5.5))
 func waitForPlayerAt(tile: Vector2, tiles: float = 1.0) -> void:
-	var player := world.get_node("Player") as Node2D
+	var player := world.player as Node2D
 	var spot := tile * 32.0
 	var reach := tiles * 32.0
 	var guidance := setGuidance(tile)
@@ -815,8 +815,8 @@ func isActivityDone(activity_id: String) -> bool:
 	return ActivityScroll.is_done(activity_id)
 
 func matchCutsceneCameraToPlayerCamera():
-	world.get_node("Cutscene/Camera").position.x = world.get_node("Player").position.x
-	world.get_node("Cutscene/Camera").position.y = world.get_node("Player").position.y
+	world.get_node("Cutscene/Camera").position.x = world.player.global_position.x
+	world.get_node("Cutscene/Camera").position.y = world.player.global_position.y
 	world.get_node("Cutscene/Camera").enabled = true
 	screenFade().fade_in()
 	world.get_node("Cutscene/Camera").make_current()
@@ -840,8 +840,8 @@ func endCutscene(fadeOut=true, fadeIn=true):
 
 	world.get_node("UI").visible = true
 	world.get_node("Cutscene/Camera").enabled = false
-	world.get_node("Player").facing = ""
-	world.get_node("Player/Camera").make_current()
+	world.player.facing = ""
+	world.player.get_node("Camera").make_current()
 	
 	if(fadeIn):
 		screenFade().fade_in()

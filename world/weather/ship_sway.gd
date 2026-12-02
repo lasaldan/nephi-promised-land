@@ -16,9 +16,19 @@ extends Node2D
 # sea slides it between two swells, Calm and Storm, each with its own roll,
 # heave and period. Like the rain it is saved with each chapter.
 #
-# Whoever stands on the deck (the player, and anything in carry) is moved with
-# it, so they don't float while the ship drops away under them. They stay
-# upright, as if keeping their feet.
+# Whoever stands on the deck (the player, and anything in carry) comes aboard:
+# they are moved under decks, so they ride along with the ship and don't float
+# while it drops away under them. They stay upright, as if keeping their feet.
+# Walking off the ship's tiles, or the ship being hidden or switched off with
+# its chapter, puts them back where they came from.
+#
+# This node does not y-sort; decks does. A y-sort sorts by where things are in
+# the sorting node's own coordinates, so with the sort inside the ship, who
+# stands in front of whom on deck doesn't change as the ship rolls and turns.
+# (When it sorted with the world, two people side by side swapped places as
+# the deck tipped.) Out in the world the ship sorts as one, by its origin.
+# Once moored for good (moor()) it is still, so it sorts with the world again
+# and nobody is carried.
 #
 # Not a @tool: the sway would move the ship in the editor and get saved into
 # the scene. Tweak it while the game runs, in the Remote scene tree.
@@ -48,6 +58,10 @@ enum Style { ROLL_AND_HEAVE, HEAVE_ONLY }
 @export var pivot := Vector2.ZERO
 ## Others carried with the deck when standing on it. The player always is.
 @export var carry: Array[Node2D] = []
+## Where everyone aboard is put: the node holding the decks, which y-sorts
+## them all together in the ship's own coordinates. Empty: they are only
+## moved along with the ship, sorting with the world.
+@export var decks: Node2D
 
 # Each end of the sea slider. roll is the steepest the bow tips, in degrees;
 # heave how far the ship rises and falls, in art pixels; period the seconds for
@@ -87,6 +101,8 @@ var _phase := 0.0
 var _phase2 := 1.1
 var _tween: Tween
 var _heading_tween: Tween
+# Everyone who has come aboard into decks, and the node each came from.
+var _aboard: Dictionary = {}
 
 func _ready() -> void:
 	add_to_group(GROUP)
@@ -96,6 +112,9 @@ func _ready() -> void:
 	_last = global_transform
 	# No crickets at sea: while the ship is shown, the DayNight keeps them quiet.
 	visibility_changed.connect(_tell_sky_at_sea)
+	visibility_changed.connect(func() -> void:
+		if not is_visible_in_tree():
+			_all_ashore.call_deferred())
 	_tell_sky_at_sea.call_deferred()
 
 func _exit_tree() -> void:
@@ -106,7 +125,7 @@ func _tell_sky_at_sea() -> void:
 	if not is_inside_tree():
 		return
 	for sky in get_tree().get_nodes_in_group(DayNight.GROUP):
-		sky.at_sea = is_visible_in_tree()
+		sky.at_sea = is_visible_in_tree() and not moored
 
 # Ease the sea from calm (0) to storm (1) over seconds. 0 seconds switches at
 # once.
@@ -176,23 +195,89 @@ func _physics_process(delta: float) -> void:
 	transform = next
 	_carry()
 
-# Moves everyone on deck by however the deck moved since last frame.
+# Anyone who has stepped onto the deck since last frame is moved by however
+# the deck moved, and comes aboard. Those aboard already rode along; anyone
+# who has left the ship's tiles goes back ashore.
 func _carry() -> void:
 	var moved := global_transform * _last.affine_inverse()
 	var riders: Array[Node2D] = carry.duplicate()
 	for node in get_tree().get_nodes_in_group("player"):
 		if node is Node2D and node not in riders:
 			riders.append(node)
+	for rider in _aboard:
+		if rider not in riders:
+			riders.append(rider)
 	for rider in riders:
-		if is_instance_valid(rider) and _bounds.has_point(_last.affine_inverse() * rider.global_position):
+		if not is_instance_valid(rider):
+			_aboard.erase(rider)
+		elif _aboard.has(rider):
+			if _bounds.has_point(to_local(rider.global_position)):
+				rider.global_rotation = 0.0
+			else:
+				_go_ashore(rider)
+		elif _bounds.has_point(_last.affine_inverse() * rider.global_position):
 			rider.global_position = moved * rider.global_position
+			_come_aboard(rider)
 	_last = global_transform
+
+func _come_aboard(rider: Node2D) -> void:
+	if decks == null or rider.get_parent() == decks:
+		return
+	_aboard[rider] = rider.get_parent()
+	rider.reparent(decks)
+	rider.global_rotation = 0.0
+
+func _go_ashore(rider: Node2D) -> void:
+	var home: Node = _aboard.get(rider)
+	_aboard.erase(rider)
+	if is_instance_valid(rider) and is_instance_valid(home) and rider.get_parent() != home:
+		rider.reparent(home)
+		rider.global_rotation = 0.0
+
+func _all_ashore() -> void:
+	for rider in _aboard.keys():
+		_go_ashore(rider)
+
+# --- Moored for good ---
+# Come to rest for the rest of the game (land_arrival: run aground off the
+# promised land). No more sway, and nobody is carried: whoever is aboard goes
+# back to where they came from (the player to the world), and the ship's own
+# y-sort joins the world's (y_sort_enabled), so its decks' tiles sort with
+# everyone in the world as if it were any other building. That is only right
+# because it no longer rolls: see the y-sort note at the top.
+
+var moored := false
+
+func moor() -> void:
+	if moored:
+		return
+	moored = true
+	amount = 0.0
+	transform = _base
+	_last = global_transform
+	set_physics_process(false)
+	_all_ashore()
+	y_sort_enabled = true
+	# Not at sea any more: the crickets may sing ashore.
+	_tell_sky_at_sea()
+
+# Afloat again, for a chapter that sails (ShipChapter.setup()).
+func refloat() -> void:
+	if not moored:
+		return
+	moored = false
+	y_sort_enabled = false
+	_last = global_transform
+	set_physics_process(true)
+	_tell_sky_at_sea()
 
 func _notification(what: int) -> void:
 	# The chapter is over: leave the ship level and where it was.
 	if what == NOTIFICATION_DISABLED and is_node_ready():
 		transform = _base
 		_last = global_transform
+		# Not while the tree is switching this off: just after.
+		_all_ashore.call_deferred()
 
 func _tile_bounds() -> Rect2:
 	var bounds := Rect2()

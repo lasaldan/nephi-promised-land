@@ -137,6 +137,8 @@ func preview_spawns() -> Array[Dictionary]:
 func setup(w):
 	super(w)
 	disablePlayerControls()
+	# The sailing shot borrows the ship: its gangplank stays stowed.
+	(world.get_node("Chapters/ShipAtSea/Ship/Decks/Upper/Plank") as TileMapLayer).enabled = false
 	await delay(1)
 	await spawnCharacters(jerusalem)
 
@@ -224,7 +226,7 @@ func _boardShip() -> void:
 	_sea().visible = false
 	var player := getPlayer()
 	player.set_deck(ShipStairs.Deck.UPPER)
-	player.position = SHIP_NEPHI * 32
+	player.global_position = SHIP_NEPHI * 32
 	player.facing = "left"
 	await spawnCharacters(ship)
 	for character in spawnedCharacters:
@@ -255,7 +257,7 @@ func _leaveShip() -> void:
 	_chapters().deactivate_chapter(SHIP_SET)
 	_coast().deactivate()
 	_sea().visible = true
-	getPlayer().position = SHIP_NEPHI * 32
+	getPlayer().global_position = SHIP_NEPHI * 32
 	(world.get_node("Cutscene/Camera") as Camera2D).zoom = Vector2.ONE
 
 func _coast() -> ChapterContent:

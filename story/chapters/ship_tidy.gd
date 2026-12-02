@@ -2,7 +2,7 @@ extends ShipChapter
 
 # The storm is over, on the ShipAtSea Set: a calm, bright day, the ship back
 # on its course, the deck still strewn with what the storm threw about (the
-# StormMess under Ship/Upper) and Nephi's wrists still sore. He sets about
+# StormMess under Ship/Decks/Upper) and Nephi's wrists still sore. He sets about
 # putting it right, a chore at a time: three bananas back in their crate,
 # three apples, three oranges, then the loose ropes coiled at the foot of the
 # mast. Each is offered on its own, and prayer for guidance points to the
@@ -31,7 +31,7 @@ const PUT_REACH := 0.75
 const SET_DOWN_SECONDS := 0.8
 
 # The rounds in order. item is what StormMess offers and the pack takes;
-# bin the crate it goes back into (Ship/Upper, its front edge where he puts
+# bin the crate it goes back into (Ship/Decks/Upper, its front edge where he puts
 # it, in the Ship's pixels), or "" for the ropes, which go to the coil at the
 # mast's foot. Then who comes up from the hold, and where they stand at the
 # rail and which way they look out.
