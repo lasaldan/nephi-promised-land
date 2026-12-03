@@ -16,6 +16,11 @@ var title: String = ""
 var starts_after: String = ""
 # END_ON_CUTSCENE, or the quest id that completes this chapter.
 var ends_on: String = END_ON_CUTSCENE
+# Ends with no fade: the next chapter, on the same Set, takes up the scene as
+# it stands (land_arrival into land_find_camp). end() leaves the Set showing
+# rather than hiding it for a frame; the next chapter's setup() must change
+# nothing anyone could see.
+var hands_over := false
 # The ChapterContent under Chapters this chapter shows, when it is not the
 # one named by id. Several chapters can share one Set this way, such as the
 # coast camp segments, each a save point in the same camp.
@@ -911,12 +916,17 @@ func end():
 	# Hide this chapter's props and disarm its areas. The nodes stay in the
 	# scene so the next run of the game still has the layouts you placed.
 	var chapters := _chapters()
-	if chapters:
+	if chapters and not hands_over:
 		chapters.deactivate_chapter(content_id())
 
 	# Safety net. play() should already re-enable before a quest the player walks.
 	enablePlayerControls()
 	clearGuidance()
+	# And for a verse play() left open: it must not carry into the next chapter.
+	var scroll := world.get_node_or_null("ScriptureScroll") as ScriptureScroll
+	if scroll and scroll.is_showing():
+		push_warning("Chapter %s ended with its scroll still open; closing it" % id)
+		scroll.close_now()
 
 	print("waiting for free")
 	await nextFrame()

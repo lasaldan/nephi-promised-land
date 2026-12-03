@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bafu3kyubhovn" path="res://world/tilesets/containers.png" id="containers"]
 [ext_resource type="Script" uid="uid://dk7chapbodyxx" path="res://story/chapter_content.gd" id="content"]
 [ext_resource type="Script" uid="uid://y15rlvtf02pr" path="res://world/farming/farm_plot.gd" id="farm_plot"]
+[ext_resource type="PackedScene" path="res://world/props/firepit.tscn" id="firepit"]
 [ext_resource type="PackedScene" path="res://world/farming/hoe_pickup.tscn" id="hoe_pickup"]
 [ext_resource type="Script" uid="uid://4e6k5k3c4sn1" path="res://world/promised_land/settlement.gd" id="settlement"]
 [ext_resource type="Script" uid="uid://dxxy7lg52ndq4" path="res://world/promised_land/settlement_stage.gd" id="settlement_stage"]
@@ -61,7 +62,7 @@ tile_set = ExtResource("coast_tiles")
 
 [node name="Structures" type="TileMapLayer" parent="Set" unique_id=1932675007]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAASAOD/BAAAAAoAAAD//8//BAAAAAoAAAASAN//BAAAAAwAAAD//87/BAAAAAwAAAAeANX/BAADAAAAAAAhANn/BAAHAAAAAAAgAN3/BAAHAAQAAAAbANr/BAAEAAgAAAAYANP/BAALAAAAAAA=")
+tile_map_data = PackedByteArray("AAASAOD/BAAAAAoAAAD//8//BAAAAAoAAAASAN//BAAAAAwAAAD//87/BAAAAAwAAAAYANP/BAALAAAAAAA=")
 tile_set = ExtResource("coast_tiles")
 
 [node name="LanternMast" parent="Set" unique_id=1448798768 instance=ExtResource("3_53xkk")]
@@ -82,9 +83,10 @@ y_sort_enabled = true
 script = ExtResource("settlement")
 
 [node name="Fields" type="Node2D" parent="Set/Settlement" unique_id=1039929014]
-editor_description = "Stage 1, land_planting: the six fields, the hoe and watering can, Sariah's seed sack, and Paths for the paths that come with them."
+editor_description = "Stage 2, land_planting: the six fields, the hoe and watering can, Sariah's seed sack, and Paths for the paths that come with them."
 y_sort_enabled = true
 script = ExtResource("settlement_stage")
+from_stage = 2
 
 [node name="Paths" type="TileMapLayer" parent="Set/Settlement/Fields" unique_id=687574111]
 z_index = -3
@@ -135,14 +137,25 @@ editor_description = "The watering can, lying beside the hoe so Nephi can swap o
 position = Vector2(244, -912)
 
 [node name="Camp" type="Node2D" parent="Set/Settlement" unique_id=208048619]
-editor_description = "Stage 1, land_planting: the six fields, the hoe and watering can, Sariah's seed sack, and Paths for the paths that come with them."
+editor_description = "Stage 1, land_camp (from the second sack Nephi carries up from the ship): the tents pitched round the fire pit, and Paths for the paths that come with them. The Firepit is lit by Nephi that night (world/props/firepit.gd)."
 y_sort_enabled = true
 script = ExtResource("settlement_stage")
+from_stage = 1
 
 [node name="Paths" type="TileMapLayer" parent="Set/Settlement/Camp" unique_id=812830677]
 visible = false
 z_index = -3
 tile_set = ExtResource("coast_tiles")
+
+[node name="Structures" type="TileMapLayer" parent="Set/Settlement/Camp" unique_id=795425564]
+editor_description = "The tents, pitched in land_camp."
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAeANX/BAADAAAAAAAhANn/BAAHAAAAAAAgAN3/BAAHAAQAAAA=")
+tile_set = ExtResource("coast_tiles")
+
+[node name="Firepit" parent="Set/Settlement/Camp" unique_id=423946139 instance=ExtResource("firepit")]
+editor_description = "The fire pit in the middle of the camp clearing, where the fire tile was. Nephi lights it at nightfall in land_camp."
+position = Vector2(880, -1166)
 
 [node name="Stream" type="Node2D" parent="Set" unique_id=1840437123 node_paths=PackedStringArray("water")]
 editor_description = "Fills the watering can from any cell of Freshwater (world/farming/water_source.gd)."

@@ -9,9 +9,13 @@ extends ShipChapter
 # the beach, and the family go ashore: those on deck in turn along the deck
 # behind the rail and down the plank, the hold's people up the stairs after
 # them (the babies carried with them), and they gather on the sand looking
-# at the land. Then the camera comes in to Nephi, free to follow them, and
-# the chapter ends when he finds the open ground inland for the fields
-# (land_planting).
+# at the land, Lehi by the foot of the plank. Then the camera comes in to
+# Nephi, still at the rail, and he goes ashore to join them: as he steps off
+# the plank he is near enough Lehi (JOIN_REACH), and Lehi speaks to them all
+# on the sand: they are here at last; let them find a place for their tents
+# (and the verse, 1 Nephi 18:23). land_find_camp takes up from there with no
+# fade (hands_over), everyone where they stand, and sends Nephi inland to
+# find the valley from his vision.
 #
 # It runs on the ShipAtSea Set with the PromisedLand Set
 # (world/promised_land/promised_land.tscn, Chapters/PromisedLand) shown beside
@@ -20,8 +24,7 @@ extends ShipChapter
 # ship is moved there (ShipSway.anchor) and sails in along it.
 #
 # Still to come from STORY_SCRIPT.txt: the small islands it passes (painted in
-# the land's water), the sail taken up, and the chapters ashore on the
-# promised_land Set.
+# the land's water) and the sail taken up.
 
 const LAND := "promised_land"
 # The Settlement stage (world/promised_land/settlement.gd): the land untouched.
@@ -49,51 +52,75 @@ const PLANK_SLIDE := 12.0
 # Nephi at the usual zoom, before he is free.
 const AT_REST_SECONDS := 1.0
 const ZOOM_IN_SECONDS := 3.0
+# How near Lehi (tiles) Nephi comes to have joined the family: about where
+# the plank meets the sand, Lehi standing at LEHI_SPOT.
+const JOIN_REACH := 1.6
+# Seconds the verse stays up after it has been read, before it rolls away.
+const VERSE_SECONDS := 6.0
 
-# The way ashore (the Ship's pixels): along the deck behind the rail
-# (DECK_LANE_Y, clear of those still at it and of Nephi), to the head of the
-# gangplank, out over the hull where the gangway opens (Deck tile 6,1:
+# The way ashore (the Ship's pixels): a step back from the rail into the
+# lane just behind it (DECK_LANE_Y, behind those still at the rail and clear
+# of the stairwell's railing), along it to the head of the gangplank, out
+# over the hull where the gangway opens (Deck tile 6,1:
 # ShipChapter.set_gangway_open()), and down the plank to its foot on the sand.
-const DECK_LANE_Y := 88.0
-const PLANK_HEAD := Vector2(208, 88)
+# Each keeps a little to one side or the other of these (LANE_SPREAD,
+# HEAD_SPREAD, PLANK_SPREAD: pixels either way), so nobody walks in another's
+# footsteps.
+const DECK_LANE_Y := 82.0
+const LANE_SPREAD := 3.0
+const PLANK_HEAD := Vector2(208, 72)
+# Where anyone waits for the one ahead to get on down the plank: a loose knot
+# just behind its head, up to HEAD_SPREAD either side.
+const PLANK_WAIT := Vector2(208, 78)
+const HEAD_SPREAD := 10.0
 const PLANK_FOOT := Vector2(208, -56)
-const PLANK_SPEED := 2.5
+const PLANK_SPREAD := 3.0
+const PLANK_SPEED := 3.75
 # How far past the head of the plank (pixels) each is before the next steps on.
-const PLANK_SPACING := 36.0
-# Seconds between those on deck reaching the head of the plank, and between
-# the hold's people setting off for the stairs.
-const ASHORE_GAP_SECONDS := 0.8
-const FROM_HOLD_GAP_SECONDS := 0.5
+const PLANK_SPACING := 30.0
+# Seconds between those on deck reaching the head of the plank (about the
+# time the one before takes to get PLANK_SPACING down it), and between the
+# hold's people setting off for the stairs, starting HOLD_AFTER_SECONDS in.
+const ASHORE_GAP_SECONDS := 1.0
+const FROM_HOLD_GAP_SECONDS := 0.8
+const HOLD_AFTER_SECONDS := 6.0
 # The longest the camera waits for the whole family to get ashore before it
 # goes on to Nephi; anyone still on the way carries on to their place.
 const ASHORE_SECONDS_MOST := 75.0
 # From the top of the stairs round the stairwell's east end to the deck lane.
-const FROM_STAIRS: Array[Vector2] = [Vector2(266, 124), Vector2(266, DECK_LANE_Y)]
+const FROM_STAIRS: Array[Vector2] = [Vector2(266, 124), Vector2(262, DECK_LANE_Y)]
 # The helmsman, from the helm forward to the deck lane.
 const FROM_HELM: Array[Vector2] = [Vector2(470, DECK_LANE_Y)]
 
-# Where they gather on the sand looking inland, in the PromisedLand's pixels
-# (where their feet are): two loose rows either side of the foot of the
-# plank, clear of the bushes at tiles (13, 1), (13, -2) and (19, 0).
-# Each takes the one farthest from the plank still free as they step off,
-# so nobody walks through anyone already standing.
+# Where they gather on the sand, in the PromisedLand's pixels (where their
+# feet are). Lehi stands just west of the foot of the plank (about (468, 40)),
+# where Nephi will come down to him; the rest scatter loosely up the beach,
+# most of them west of the plank, the ship's mast and sail hiding the beach
+# east of it from the wide view, and a few just east of it, half behind the
+# sail. They keep clear of the shell, twig and starfish at tiles (13, 1),
+# (13, -2) and (19, 0), and of the surf. Off the plank, those going west go
+# along the sand by the water (SHORE_Y, below Lehi) and then up to their
+# place. Each takes the one farthest from the plank still free as they step
+# off, so nobody walks through anyone already standing, and stands up to
+# BEACH_SPREAD pixels off it either way.
+const LEHI_SPOT := Vector2(432, 14)
 const BEACH_SPOTS: Array[Vector2] = [
-	Vector2(300, -24), Vector2(328, -24), Vector2(356, -24), Vector2(384, -24),
-	Vector2(412, -24), Vector2(440, -24), Vector2(496, -24), Vector2(524, -24),
-	Vector2(552, -24), Vector2(580, -24),
-	Vector2(290, 8), Vector2(318, 8), Vector2(346, 8), Vector2(374, 8),
-	Vector2(500, 8), Vector2(528, 8), Vector2(556, 8), Vector2(584, 8),
+	Vector2(232, -20), Vector2(250, 8), Vector2(262, -46), Vector2(284, -14),
+	Vector2(300, 14), Vector2(318, -40), Vector2(338, -10), Vector2(352, 18),
+	Vector2(366, -36), Vector2(388, -8), Vector2(404, -52), Vector2(402, 22),
+	Vector2(420, -26), Vector2(450, -40),
+	Vector2(492, -18), Vector2(510, 12), Vector2(530, -40),
 ]
+const SHORE_Y := 44.0
+const BEACH_SPREAD := 3.0
+# Then they look about at the land: mostly inland, now and then along the
+# shore either way, never back at the sea.
+const TAKING_IT_IN: Array[String] = ["up", "up", "left", "right"]
 
 # The camera follows this spot on the ship (its pixels), zoomed out to take
 # in the whole ship and, at rest, the beach above it.
 const SHIP_VIEW := Vector2(160, -10)
 const VIEW_ZOOM := 0.6
-
-# The open ground inland where the fields will go (the PromisedLand's
-# tiles), and how near (tiles) Nephi comes to it to end the chapter.
-const FIELDS := Vector2(5, -30)
-const FIELDS_REACH := 4.0
 
 const HELMSMAN := "ishmael_son_1"
 const HELM_SPOT := Vector2(520, 96)
@@ -130,6 +157,7 @@ func on_deck() -> Dictionary:
 	return plan
 
 func _init() -> void:
+	hands_over = true
 	id = "land_arrival"
 	title = "The Promised Land"
 	starts_after = "ship_tidy"
@@ -198,13 +226,22 @@ func play():
 	camera().zoom = Vector2.ONE
 	enablePlayerControls()
 
-	# Free to look around, then inland to the open ground by the river for
-	# the fields (land_planting), and the screen goes dark for the next day.
-	world.setQuest("quest_find_field")
-	await waitForPlayerAt(land_tile(FIELDS), FIELDS_REACH)
-	world.setQuest("")
+	# Down the plank to join the family on the sand, by Lehi.
+	var lehi := person("lehi")
+	world.setQuest("quest_join_family_on_beach")
+	await waitForPlayerNear(lehi, JOIN_REACH)
 	disablePlayerControls()
-	await fade_out_and_hold()
+	world.setQuest("")
+
+	# Lehi speaks to them all on the sand, and the verse.
+	lehi.hold()
+	faceEachOther(getPlayer(), lehi)
+	await show_dialogue("arrival_lehi_speaks")
+	await showScroll("1_nephi_18_23_tents")
+	await waitForScrollVoice()
+	await delay(VERSE_SECONDS)
+	await hideScroll()
+	# On into land_find_camp as they stand, no fade (hands_over).
 
 # The gangplank slides out from under the north rail toward the beach,
 # fading in as it comes.
@@ -231,7 +268,8 @@ var _on_plank_last: Npc
 var _beach_free: Array[Vector2] = []
 var _ashore_count := 0
 
-# Everyone but Nephi down the plank onto the sand, then held looking inland.
+# Everyone but Nephi down the plank onto the sand, to stand looking about at
+# the land (LookAbout).
 # Those on deck are in the world already (_moor()); the hold's people come
 # into it as they step onto the plank.
 func _go_ashore() -> void:
@@ -248,8 +286,13 @@ func _go_ashore() -> void:
 	# reach its head ASHORE_GAP_SECONDS after the one before.
 	var ways := {}
 	for cast_name in RAIL:
-		ways[person(cast_name)] = [Vector2(RAIL[cast_name].x, DECK_LANE_Y), PLANK_HEAD]
-	ways[person(HELMSMAN)] = FROM_HELM + [PLANK_HEAD]
+		var at: Vector2 = RAIL[cast_name]
+		# Right beside the plank, straight to it; anyone else back into the
+		# lane first, behind those still at the rail.
+		var way: Array = [] if absf(at.x - PLANK_HEAD.x) < 30.0 \
+				else [Vector2(at.x, DECK_LANE_Y + randf_range(-LANE_SPREAD, LANE_SPREAD))]
+		ways[person(cast_name)] = way + [_near_head()]
+	ways[person(HELMSMAN)] = FROM_HELM + [_near_head()]
 	var order: Array = ways.keys()
 	order.sort_custom(func(a: Npc, b: Npc) -> bool:
 		return _way_length(a, ways[a]) < _way_length(b, ways[b]))
@@ -257,7 +300,7 @@ func _go_ashore() -> void:
 	var earliest := INF
 	for i in order.size():
 		var npc: Npc = order[i]
-		starts[npc] = i * ASHORE_GAP_SECONDS - _way_length(npc, ways[npc]) / (WALK_SPEED * 32.0)
+		starts[npc] = i * ASHORE_GAP_SECONDS - _way_length(npc, ways[npc]) / (WALK_SPEED * Npc.SPEED)
 		earliest = minf(earliest, starts[npc])
 	for npc: Npc in order:
 		_ashore_after(starts[npc] - earliest, npc, ways[npc])
@@ -270,7 +313,7 @@ func _go_ashore() -> void:
 	cribs.right_baby = false
 	var turn := 0
 	for cast_name in FROM_HOLD:
-		_ashore_after(turn * FROM_HOLD_GAP_SECONDS, person(cast_name), FROM_STAIRS + [PLANK_HEAD])
+		_ashore_after(HOLD_AFTER_SECONDS + turn * FROM_HOLD_GAP_SECONDS, person(cast_name), FROM_STAIRS + [_near_head()])
 		turn += 1
 
 	var total := order.size() + FROM_HOLD.size()
@@ -279,7 +322,7 @@ func _go_ashore() -> void:
 		await nextFrame()
 		waited += world.get_physics_process_delta_time()
 
-# way is in the Ship's pixels, to the head of the plank.
+# way is in the Ship's pixels, to the knot by the head of the plank.
 func _ashore_after(seconds: float, npc: Npc, way: Array) -> void:
 	if seconds > 0.0:
 		await delay(seconds)
@@ -298,12 +341,30 @@ func _ashore_after(seconds: float, npc: Npc, way: Array) -> void:
 		await nextFrame()
 	_on_plank_last = npc
 	npc.z_index = 1
-	await walk_route(npc, _from_ship(npc, [PLANK_FOOT]), "", PLANK_SPEED)
+	var side := Vector2(randf_range(-PLANK_SPREAD, PLANK_SPREAD), 0)
+	await walk_route(npc, _from_ship(npc, [PLANK_HEAD + side, PLANK_FOOT + side]), "", PLANK_SPEED)
 	npc.z_index = 0
-	var spot: Vector2 = _beach_free.pop_front() if not _beach_free.is_empty() \
-			else upper().to_global(PLANK_FOOT + Vector2(0, -24))
-	await walk_route(npc, [npc.get_parent().to_local(spot)], "up")
+	var spot: Vector2
+	if npc == person("lehi"):
+		spot = land().to_global(LEHI_SPOT)
+	else:
+		spot = _beach_free.pop_front() if not _beach_free.is_empty() \
+				else upper().to_global(PLANK_FOOT + Vector2(0, -24))
+		spot += Vector2(randf_range(-BEACH_SPREAD, BEACH_SPREAD), randf_range(-BEACH_SPREAD, BEACH_SPREAD))
+	var to_spot: Array = []
+	if spot.x < npc.global_position.x - 40.0:
+		# West along the sand by the water, below Lehi, then up.
+		to_spot.append(npc.get_parent().to_local(Vector2(spot.x,
+				land().to_global(Vector2(0, SHORE_Y)).y + randf_range(-3.0, 3.0))))
+	to_spot.append(npc.get_parent().to_local(spot))
+	await walk_route(npc, to_spot)
+	npc.facing = "up"
+	npc.set_habit(LookAbout.new(TAKING_IT_IN))
 	_ashore_count += 1
+
+# A place in the knot behind the head of the plank (the Ship's pixels).
+func _near_head() -> Vector2:
+	return PLANK_WAIT + Vector2(randf_range(-HEAD_SPREAD, HEAD_SPREAD), randf_range(-2.0, 2.0))
 
 # Points on the ship (its pixels) where they are for npc, in whatever they
 # stand in now (the world, or a deck).
@@ -344,10 +405,6 @@ func camera() -> Camera2D:
 
 func sea() -> CanvasItem:
 	return world.get_node("Chapters/ShipAtSea/ParallaxSea") as CanvasItem
-
-# A place in the PromisedLand's tiles as tiles in the world.
-func land_tile(tiles: Vector2) -> Vector2:
-	return world.to_local(land().to_global(tiles * 32)) / 32.0
 
 # A place in the PromisedLand's tiles, as a ShipSway.anchor.
 func in_land(tiles: Vector2) -> Vector2:

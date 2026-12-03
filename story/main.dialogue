@@ -158,6 +158,29 @@ nephi: Mother, Father. I love you both. I'll go try to right the ship. [ID:MOTHE
 nephi: The storm has tossed around our food. I should put it back in the crates. [ID:THE_STORM_HAS_TOSSED_AROUND_OU_7E02C5]
 => END
 
+~ arrival_lehi_speaks
+lehi: My family, we've been through so much hardship. Finally, we have arrived in the promised land.
+lehi: The Lord has prepared this land as a safe place for you and your children and your grandchildren to grow.
+lehi: Let's find a place to set up our tents. Maybe for the last time!
+=> END
+
+~ arrival_found_camp
+nephi: This is the place from the vision I saw. It looks just like it.
+=> END
+
+~ arrival_welcome_home
+nephi: Father, I found the valley from the vision of the promised land the Lord showed me in Bountiful. It is a great place to live.
+lehi: Thank you. Let's go and set up the tents. Welcome home, everyone.
+=> END
+
+~ camp_light_fire
+lehi: It's getting dark, Nephi. Will you please light the fire?
+=> END
+
+~ camp_family_prayer
+lehi: Our first night in the promised land. Let us thank the Lord, who brought us safely here.
+=> END
+
 ~ planting_opening
 lehi: The Lord has brought us to a good land. Let us put into the earth the seeds we carried from Jerusalem.
 sariah: I'll sit here in the shade with the seed sack, and give out the seeds as each field is ready.

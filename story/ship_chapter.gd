@@ -71,7 +71,7 @@ const STAIR_LINE_STEP := Vector2(-16, 0)
 
 # How fast people walk about the ship when the story sends them, as a
 # multiple of Npc.SPEED.
-const WALK_SPEED := 3.5
+const WALK_SPEED := 5.25
 
 # The fire stones on the honey crate in the hold that Nephi takes up to light
 # the upper lamps, and the three upper lamps, by node name.

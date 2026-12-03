@@ -229,6 +229,23 @@ func hide_scroll() -> void:
 	visible = false
 	_set_picture(null)
 
+# Gone at once, mid-verse or not: no fades, the reading stopped. For a chapter
+# ending behind the black (StoryChapter.end()), so a scroll left open never
+# carries into the next. A waiting show, update or hide stops on the bumped
+# generations, as when the world closes.
+func close_now() -> void:
+	_generation += 1
+	_image_generation += 1
+	_stop_image_fade()
+	_stop_fade()
+	_voice.stop()
+	_reading = false
+	paper.modulate.a = 0.0
+	label.modulate.a = 0.0
+	image.modulate.a = 0.0
+	visible = false
+	_set_picture(null)
+
 # One tween at a time. A new fade stops the old one where it stands, so a
 # hide called mid fade-in starts from the current alpha. A killed tween never
 # emits finished, so _fade_done also fires on a stop; otherwise whoever was

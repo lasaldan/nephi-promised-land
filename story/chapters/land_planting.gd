@@ -32,10 +32,13 @@ extends ShipChapter
 const Arrival := preload("res://story/chapters/land_arrival.gd")
 
 const MORNING := 8.5
+# Seconds the closing verse stays up after it has been read, before it rolls
+# away and Nephi is free.
+const VERSE_SECONDS := 6.0
 
 # The Settlement stage (world/promised_land/settlement.gd) this chapter shows:
 # the Fields stage, with the fields, tools and seed sack.
-const SETTLEMENT_STAGE := 1
+const SETTLEMENT_STAGE := 2
 const PLOTS: Array[String] = ["FarmPlot", "FarmPlot2", "FarmPlot3", "FarmPlot4", "FarmPlot5", "FarmPlot6"]
 # Sariah hands them out in this order, SEEDS_EACH at a time.
 const CROPS: Array[String] = ["wheat", "peas", "onion", "lettuce", "cucumber", "watermelon"]
@@ -98,7 +101,7 @@ var _tending_started := false
 func _init() -> void:
 	id = "land_planting"
 	title = "Till the Earth"
-	starts_after = "land_arrival"
+	starts_after = "land_camp"
 	ends_on = END_ON_HOLD
 	set_id = "ship_at_sea"
 
@@ -115,6 +118,8 @@ func setup(w):
 	# The land, and the ship moored off its beach as land_arrival left it.
 	land().activate()
 	Settlement.of(land()).show_stage(SETTLEMENT_STAGE)
+	# The camp's fire, out since the night (land_camp).
+	(land().get_prop("Firepit") as Firepit).lit = false
 	(world.get_node("Chapters/ShipAtSea/ParallaxSea") as CanvasItem).visible = false
 	ship().anchor = ship().get_parent().to_local(land().to_global(Arrival.ARRIVAL_AT * 32))
 	plank().enabled = true
@@ -180,6 +185,9 @@ func play():
 	await delay(1.5)
 	await show_dialogue("planting_done")
 	await showScroll("1_nephi_18_24")
+	await waitForScrollVoice()
+	await delay(VERSE_SECONDS)
+	await hideScroll()
 	enablePlayerControls()
 
 # --- The family ---
