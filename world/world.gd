@@ -375,6 +375,14 @@ const USE_ICONS := {
 
 func _show_use_icon() -> void:
 	var target := Interaction.nearest(get_tree(), player.global_position)
+	# Nothing in reach, but work for him where he stands (ToolUse): the hoe
+	# on grass, seeds on tilled earth.
+	if target == null:
+		var spot := ToolUse.target(get_tree(), player, player.global_position)
+		var icon: Texture2D = spot.work_icon(player, player.global_position) if spot else null
+		if icon:
+			%UseButton.icon = icon
+			return
 	var kind: String = target.interact_kind() if target else "pickup"
 	%UseButton.icon = USE_ICONS.get(kind, USE_ICONS["pickup"])
 

@@ -574,8 +574,62 @@ msgctxt "quest_ropes_to_mast"
 msgid "Coil the ropes by the mast"
 msgstr ""
 
-#. %d is how many are left
+#. quest plaque
+#: story/text/quests.gd:31
+msgctxt "quest_find_field"
+msgid "Find good ground for planting"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:32
+msgctxt "quest_take_hoe"
+msgid "Take the hoe by the fields"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:33
+msgctxt "quest_till_a_field"
+msgid "Pick a field and start tilling it"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:34
+msgctxt "quest_till_next_field"
+msgid "Start tilling another field"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:35
+msgctxt "quest_seeds_from_mother"
+msgid "Get seeds from Mother"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:36
+msgctxt "quest_sow_seeds"
+msgid "Sow the seeds in a tilled field"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:37
+msgctxt "quest_take_can"
+msgid "Take the watering can by the hoe"
+msgstr ""
+
+#. quest plaque
+#: story/text/quests.gd:38
+msgctxt "quest_fill_can"
+msgid "Fill the watering can at the stream"
+msgstr ""
+
+#. quest plaque
 #: story/text/quests.gd:39
+msgctxt "quest_finish_fields"
+msgid "Help finish the fields"
+msgstr ""
+
+#. %d is how many are left
+#: story/text/quests.gd:48
 msgctxt "quest_lamps_left"
 msgid "Light %d more upper lamp"
 msgid_plural "Light %d more upper lamps"
@@ -583,7 +637,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %d is how many are left
-#: story/text/quests.gd:40
+#: story/text/quests.gd:49
 msgctxt "quest_bananas_left"
 msgid "Pick up %d more banana"
 msgid_plural "Pick up %d more bananas"
@@ -591,7 +645,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %d is how many are left
-#: story/text/quests.gd:41
+#: story/text/quests.gd:50
 msgctxt "quest_apples_left"
 msgid "Pick up %d more apple"
 msgid_plural "Pick up %d more apples"
@@ -599,7 +653,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %d is how many are left
-#: story/text/quests.gd:42
+#: story/text/quests.gd:51
 msgctxt "quest_oranges_left"
 msgid "Pick up %d more orange"
 msgid_plural "Pick up %d more oranges"
@@ -607,10 +661,34 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %d is how many are left
-#: story/text/quests.gd:43
+#: story/text/quests.gd:52
 msgctxt "quest_ropes_left"
 msgid "Pick up %d more loose rope"
 msgid_plural "Pick up %d more loose ropes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. %d is how many are left
+#: story/text/quests.gd:53
+msgctxt "quest_till_left"
+msgid "Till %d more square"
+msgid_plural "Till %d more squares"
+msgstr[0] ""
+msgstr[1] ""
+
+#. %d is how many are left
+#: story/text/quests.gd:54
+msgctxt "quest_sow_left"
+msgid "Sow %d more seed"
+msgid_plural "Sow %d more seeds"
+msgstr[0] ""
+msgstr[1] ""
+
+#. %d is how many are left
+#: story/text/quests.gd:55
+msgctxt "quest_water_left"
+msgid "Water %d more seed"
+msgid_plural "Water %d more seeds"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -702,6 +780,12 @@ msgstr ""
 #: story/text/scriptures.gd:21
 msgctxt "1_nephi_18_23"
 msgid "And it came to pass that after we had sailed for the space of many days we did arrive at the promised land;\n\n[right][i]1 Nephi 18:23[/i][/right]"
+msgstr ""
+
+#. verse: use the official translation of the Book of Mormon; [right][i]...[/i][/right] is the reference
+#: story/text/scriptures.gd:22
+msgctxt "1_nephi_18_24"
+msgid "And it came to pass that we did begin to till the earth, and we began to plant seeds; yea, we did put all our seeds into the earth, which we had brought from the land of Jerusalem.\n\n[right][i]1 Nephi 18:24[/i][/right]"
 msgstr ""
 
 #. caption on black
@@ -835,6 +919,18 @@ msgstr "Conejito mimoso"
 msgctxt "achievement"
 msgid "Reach out to a wild bunny."
 msgstr "Acércate a un conejo silvestre."
+
+#. name of outworked_helpers
+#: story/achievements.gd:38
+msgctxt "achievement"
+msgid "Hard Worker"
+msgstr "Gran trabajador"
+
+#. description of outworked_helpers
+#: story/achievements.gd:38
+msgctxt "achievement"
+msgid "Till or sow more of a field than your helpers do."
+msgstr "Labra o siembra más de un campo que tus ayudantes."
 
 #: story/artifacts.gd:23
 msgctxt "artifact"

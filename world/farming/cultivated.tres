@@ -1,0 +1,10 @@
+[gd_resource type="AtlasTexture" format=3]
+
+; A sown square before it is watered: the mound of turned earth at the bottom
+; left of crops.png, in the plants' 32x64 frame (FarmTile.CULTIVATED).
+
+[ext_resource type="Texture2D" path="res://world/tilesets/crops.png" id="1_crops"]
+
+[resource]
+atlas = ExtResource("1_crops")
+region = Rect2(0, 960, 32, 64)

@@ -5,6 +5,9 @@ extends NavigationRegion2D
 # The walkable area is everything inside bounds (or the used cells of the
 # ground layers, when bounds is empty) minus anything solid:
 #   - tile collision on the TileMapLayers under GroundLayer
+#   - tile collision on the world layer (WORLD_LAYER) of the TileMapLayers
+#     in a chapter Set that is showing, such as the promised land's stream,
+#     less any cell the layer calls a crossing (BridgedWater under a bridge)
 #   - StaticBody2D shapes anywhere under the world that are shown and
 #     processing: props in the shown chapter's Set, Collectables not yet
 #     taken, and so on
@@ -20,6 +23,9 @@ extends NavigationRegion2D
 # To see it while playing: Debug menu > Visible Navigation.
 
 const GROUP := "world_navigation"
+# The physics layer people walk on (Player.WORLD_MASK). Deck layers are left
+# to the ship.
+const WORLD_LAYER := 1
 
 ## The walkable area, in world pixels. Empty: the used cells of the ground
 ## layers, or DEFAULT_BOUNDS when they have none yet, widened to take in the
@@ -84,6 +90,7 @@ func rebuild() -> void:
 	if ground:
 		NavigationServer2D.parse_source_geometry_data(polygon, source, ground)
 	_add_props(source)
+	_add_set_tiles(source)
 	NavigationServer2D.bake_from_source_geometry_data_async(polygon, source, func() -> void:
 		navigation_polygon = polygon
 		_building = false
@@ -131,6 +138,42 @@ func _add_props(source: NavigationMeshSourceGeometryData2D) -> void:
 			var outline := _outline(child)
 			if not outline.is_empty():
 				source.add_obstruction_outline(outline)
+
+# Tile collision in each chapter Set that is showing. Only layers that collide
+# now count: a hidden SettlementStage's layers have collision turned off.
+func _add_set_tiles(source: NavigationMeshSourceGeometryData2D) -> void:
+	var chapters := get_parent().get_node_or_null("Chapters")
+	if chapters == null:
+		return
+	for content in chapters.get_children():
+		var set := content.get_node_or_null("Set") as Node2D
+		if content is ChapterContent and set and set.is_visible_in_tree():
+			for layer in set.find_children("*", "TileMapLayer", true, false):
+				_add_tile_collision(source, layer as TileMapLayer)
+
+# Alternative tiles that flip or turn a tile are not turned here; the stream
+# uses none.
+func _add_tile_collision(source: NavigationMeshSourceGeometryData2D, layer: TileMapLayer) -> void:
+	if layer.tile_set == null or not layer.collision_enabled or not layer.is_visible_in_tree():
+		return
+	var physics: Array[int] = []
+	for i in layer.tile_set.get_physics_layers_count():
+		if layer.tile_set.get_physics_layer_collision_layer(i) & WORLD_LAYER:
+			physics.append(i)
+	if physics.is_empty():
+		return
+	var crossings := layer.has_method("is_crossing")
+	var xform := layer.get_global_transform()
+	for cell in layer.get_used_cells():
+		if crossings and layer.is_crossing(cell):
+			continue
+		var data := layer.get_cell_tile_data(cell)
+		if data == null:
+			continue
+		var at := xform * Transform2D(0.0, layer.map_to_local(cell))
+		for i in physics:
+			for polygon in data.get_collision_polygons_count(i):
+				source.add_obstruction_outline(at * data.get_collision_polygon_points(i, polygon))
 
 func _outline(shape_node: Node) -> PackedVector2Array:
 	if shape_node is CollisionPolygon2D and not shape_node.disabled:

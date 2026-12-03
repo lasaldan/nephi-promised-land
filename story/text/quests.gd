@@ -28,6 +28,15 @@ const TEXT := {
 	"quest_apples_to_crate": "Put the apples back in their crate",
 	"quest_oranges_to_crate": "Put the oranges back in their crate",
 	"quest_ropes_to_mast": "Coil the ropes by the mast",
+	"quest_find_field": "Find good ground for planting",
+	"quest_take_hoe": "Take the hoe by the fields",
+	"quest_till_a_field": "Pick a field and start tilling it",
+	"quest_till_next_field": "Start tilling another field",
+	"quest_seeds_from_mother": "Get seeds from Mother",
+	"quest_sow_seeds": "Sow the seeds in a tilled field",
+	"quest_take_can": "Take the watering can by the hoe",
+	"quest_fill_can": "Fill the watering can at the stream",
+	"quest_finish_fields": "Help finish the fields",
 }
 
 # Quests that count down, by the key a tap reads (which leaves the number
@@ -41,6 +50,9 @@ const COUNTED := {
 	"quest_apples_left": ["Pick up %d more apple", "Pick up %d more apples"],
 	"quest_oranges_left": ["Pick up %d more orange", "Pick up %d more oranges"],
 	"quest_ropes_left": ["Pick up %d more loose rope", "Pick up %d more loose ropes"],
+	"quest_till_left": ["Till %d more square", "Till %d more squares"],
+	"quest_sow_left": ["Sow %d more seed", "Sow %d more seeds"],
+	"quest_water_left": ["Water %d more seed", "Water %d more seeds"],
 }
 
 # A key returns its words in the current language: the translation whose

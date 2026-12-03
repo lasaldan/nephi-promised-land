@@ -157,3 +157,55 @@ nephi: Mother, Father. I love you both. I'll go try to right the ship. [ID:MOTHE
 ~ tidy_food
 nephi: The storm has tossed around our food. I should put it back in the crates. [ID:THE_STORM_HAS_TOSSED_AROUND_OU_7E02C5]
 => END
+
+~ planting_opening
+lehi: The Lord has brought us to a good land. Let us put into the earth the seeds we carried from Jerusalem.
+sariah: I'll sit here in the shade with the seed sack, and give out the seeds as each field is ready.
+nephi: I'll take the hoe and start a field. Sam, Zoram, watch how I do it, then come and help.
+sam: Show us the first few rows, brother. We'll follow.
+=> END
+
+~ planting_helpers_till
+sam: Like that? Zoram and I will finish tilling this field.
+nephi: Thank you. I'll get seeds from Mother.
+=> END
+
+~ planting_helpers_plant
+zoram: One seed to each square. We'll sow the rest of this field.
+nephi: Then I'll fill the watering can at the stream and water the seeds in.
+=> END
+
+~ planting_helpers_water
+ishmael_daughter_5: Look, they're coming up already! Let us carry the water for the rest, Nephi.
+nephi: Thank you. The stream is close. A can for every few squares.
+=> END
+
+~ planting_seeds_wheat
+sariah: Wheat first, my son. Bread for every table.
+=> END
+
+~ planting_seeds_peas
+sariah: Peas next. They'll climb, and feed us all summer.
+=> END
+
+~ planting_seeds_onion
+sariah: Onions. Your father loves them, even if they make the babies cry.
+=> END
+
+~ planting_seeds_lettuce
+sariah: Lettuce. It comes up quickly, so we'll have something green soon.
+=> END
+
+~ planting_seeds_cucumber
+sariah: Cucumbers. Give them room to spread.
+=> END
+
+~ planting_seeds_watermelon
+sariah: The melons last. They like the sun, and they'll be sweet by the end of summer.
+=> END
+
+~ planting_done
+lehi: Every seed we brought from Jerusalem is in the earth.
+sariah: Now we wait, and pray for rain.
+nephi: The Lord led us here. He will make them grow.
+=> END

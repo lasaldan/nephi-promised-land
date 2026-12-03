@@ -1,0 +1,11 @@
+* Hoe (tool)
+
+  Textures
+
+  Author(s) : bluecarrot16
+              David Conway Jr. (JaidynReiman)
+              Pierre Vigier (pvigier)
+              Johannes Sjölund (wulax)
+              Inboxninja
+  License(s): CC-BY-SA 3.0
+  Url(s)    : https://opengameart.org/content/lpc-hand-tools

@@ -375,7 +375,8 @@ y_sort_enabled = true
 tile_map_data = PackedByteArray("AAD9/wMAAAAQAAAAAAAJAAMAAAAcAA0AAAAKAP//AAAUABMAAAAJAPv/AAAbABMAAAAKAPj/AAAXABoAAAAJAPf/AAAcAAEAAAAJAP7/AAAeAAQAAAAJAP3/AAAYAA8AAAAKAPf/AAAXABwAAAAKAPn/AAAXAB4AAAAKAAUAAAAWAAcAAAAQAAAAAwACABgAAAAPAAAAAwAMABkAAAALAAEAAwAKABcAAAADAAEAAwAGABkAAAD+/wMAAwAJABcAAAA=")
 tile_set = ExtResource("6_3ljsx")
 
-[node name="Plank" type="TileMapLayer" parent="Chapters/ShipAtSea/Ship/Decks/Upper" unique_id=1901134936]
+[node name="Plank" type="TileMapLayer" parent="Chapters/ShipAtSea/Ship/Decks/Upper" unique_id=1901134936 groups=["bridge_layers"]]
+editor_description = "The gangplank. In the group bridge_layers, so where it lies over the promised land's surf, the surf lets people through (world/promised_land/bridged_water.gd)."
 tile_map_data = PackedByteArray("AAAGAAAAAAAWAA8AAAA=")
 tile_set = ExtResource("6_3ljsx")
 

@@ -745,6 +745,35 @@ func setPickupLimit(count: int) -> void:
 func emptyBackpack() -> void:
 	world.player.empty_inventory()
 
+# Puts a tool in Nephi's hands (world/farming/held_tool.gd), apart from the
+# backpack, for a checkpoint that starts with it in hand or someone handing
+# it to him. Any ToolPickup of the same tool is emptied, so there are not
+# two. A tool already in hand is put away first.
+#   giveTool("hoe")
+func giveTool(tool_id: String) -> void:
+	var tool := HeldTool.find(StringName(tool_id))
+	if tool == null:
+		return
+	var player = world.player
+	player.put_away_tool()
+	player.hold_tool(tool)
+	for node in world.get_tree().get_nodes_in_group(Interaction.GROUP):
+		if node is ToolPickup and node.tool == tool:
+			node.set_taken(true)
+
+# Nephi's hands free again. The tool is gone, not laid down anywhere: a
+# ToolPickup stays empty until its set_taken(false).
+func takeTool() -> void:
+	world.player.put_away_tool()
+
+# The FarmPlot (world/farming/farm_plot.gd) by name, under this chapter's Set
+# or Chapters/Props. Set it up for the checkpoint, then wait on it:
+#   var plot := getFarmPlot()
+#   plot.clear()
+#   await plot.fully_tilled
+func getFarmPlot(plot_name: String = "FarmPlot") -> FarmPlot:
+	return getProp(plot_name) as FarmPlot
+
 # Wait until the player puts an item in the backpack, and return it. With a
 # name, keep waiting until that item is picked up and ignore the others.
 #   var item = await waitForItemAdded()

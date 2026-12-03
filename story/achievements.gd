@@ -34,6 +34,8 @@ const LIST := {
 			"reach_out": "butterflies", "reach": 24.0},
 	"snuggle_bunny": {"name": "Snuggle Bunny", "description": "Reach out to a wild bunny.",
 			"reach_out": "bunnies", "reach": 28.0},
+	# Earned by story/chapters/land_planting.gd.
+	"outworked_helpers": {"name": "Hard Worker", "description": "Till or sow more of a field than your helpers do."},
 }
 
 const TALKERS := "talkers"

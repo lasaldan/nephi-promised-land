@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="Crop" format=3]
+
+; Written by tools/build_crops.py. Change it there and run it again.
+
+[ext_resource type="Script" path="res://world/farming/crop.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://world/tilesets/crops.png" id="2_plant"]
+[ext_resource type="Texture2D" path="res://world/tilesets/fruits-veggies-box.png" id="3_food"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+atlas = ExtResource("2_plant")
+region = Rect2(64, 320, 32, 64)
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+atlas = ExtResource("2_plant")
+region = Rect2(64, 384, 32, 64)
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+atlas = ExtResource("2_plant")
+region = Rect2(64, 448, 32, 64)
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+atlas = ExtResource("2_plant")
+region = Rect2(64, 512, 32, 64)
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+atlas = ExtResource("2_plant")
+region = Rect2(64, 576, 32, 64)
+
+[sub_resource type="AtlasTexture" id="food"]
+atlas = ExtResource("3_food")
+region = Rect2(0, 224, 32, 32)
+
+[resource]
+script = ExtResource("1_script")
+id = &"lettuce"
+stages = Array[Texture2D]([SubResource("frame_0"), SubResource("frame_1"), SubResource("frame_2"), SubResource("frame_3")])
+harvested = SubResource("frame_4")
+produce = SubResource("food")

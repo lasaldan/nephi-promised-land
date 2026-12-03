@@ -19,6 +19,7 @@ const TEXT := {
 	"1_nephi_18_16": "I did look unto my God, and I did praise him all the day long; and I did not murmur against the Lord because of mine afflictions.\n\n[right][i]1 Nephi 18:16[/i][/right]",
 	"1_nephi_18_22": "And it came to pass that I, Nephi, did guide the ship, that we sailed again towards the promised land.\n\n[right][i]1 Nephi 18:22[/i][/right]",
 	"1_nephi_18_23": "And it came to pass that after we had sailed for the space of many days we did arrive at the promised land;\n\n[right][i]1 Nephi 18:23[/i][/right]",
+	"1_nephi_18_24": "And it came to pass that we did begin to till the earth, and we began to plant seeds; yea, we did put all our seeds into the earth, which we had brought from the land of Jerusalem.\n\n[right][i]1 Nephi 18:24[/i][/right]",
 }
 
 # A key returns its text in the current language: the translation whose

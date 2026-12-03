@@ -35,8 +35,9 @@ extends Area2D
 # The Lower node is hidden while he is above (nothing shows down through the
 # deck), shown as soon as he starts down, and hidden once the upper deck has
 # faded back in.
-# Below, everything in outside (the sea) fades to black too, so all that
-# shows is the hold he is in, and the weather (world/weather/rain.gd, fog.gd)
+# Below, everything outside the ship fades away to black too (the sea, the
+# land it lies off, whoever has gone ashore, the birds: see _outside()), so all
+# that shows is the hold he is in, as if he can't see out of the hull, and the weather (world/weather/rain.gd, fog.gd)
 # shelters over the same fade: no rain or fog drawn, the rain heard quieter.
 # The DayNight dims to its indoor_color over that fade too, so the hold is
 # gloomy and its oil lamps (world/props/oil_lamp.tscn) light it. While the ship
@@ -64,7 +65,8 @@ const DECK_LOWER_LAYER := 4
 @export var upper: CanvasItem
 ## The lower deck's art, hidden while he is above.
 @export var lower: CanvasItem
-## What goes black while he is below: the sea around the ship.
+## Anything more to go black while he is below. Everything else outside the
+## ship is found on its own (_outside()).
 @export var outside: Array[CanvasItem] = []
 ## How long the upper deck takes to fade out or in.
 @export var fade_seconds := 0.25
@@ -77,6 +79,15 @@ const DECK_LOWER_LAYER := 4
 
 var _player: Node2D
 var _fade: Tween
+# Everything outside put in the dark, and the modulate each had, to give back
+# when he comes up. Kept until he is all the way up, so turning back halfway
+# never takes a half-faded color for the real one.
+var _lit: Dictionary = {}
+
+# Where things outside go while he is below: black and see-through, so the
+# black behind everything (the clear color) shows. Land drawn above the hold
+# (people, plants, at z 0) then can't cover it, not even as a dark shape.
+const IN_THE_DARK := Color(0, 0, 0, 0)
 
 func _ready() -> void:
 	# Above the decks, so the debug drawing is not hidden under them.
@@ -110,6 +121,10 @@ func _exit_tree() -> void:
 		weather.shelter = 0.0
 	for sky in _sky():
 		sky.indoors = 0.0
+	for item in _lit:
+		if is_instance_valid(item):
+			item.modulate = _lit[item]
+	_lit.clear()
 	_set_player_z(false)
 
 func _physics_process(_delta: float) -> void:
@@ -127,7 +142,7 @@ func _show_deck(deck: Deck, animate: bool = true) -> void:
 	if _fade:
 		_fade.kill()
 	var shown := not below
-	var dark := Color.BLACK if below else Color.WHITE
+	var outside_to := _outside_targets(below)
 	if lower and below:
 		lower.visible = true
 	if not below:
@@ -139,9 +154,10 @@ func _show_deck(deck: Deck, animate: bool = true) -> void:
 		if upper:
 			upper.modulate.a = 1.0 if shown else 0.0
 			upper.visible = shown
-		for item in outside:
-			if is_instance_valid(item):
-				item.modulate = dark
+		for item: CanvasItem in outside_to:
+			item.modulate = outside_to[item]
+		if not below:
+			_lit.clear()
 		for weather in _weather():
 			weather.shelter = 1.0 if below else 0.0
 		for sky in _sky():
@@ -151,9 +167,8 @@ func _show_deck(deck: Deck, animate: bool = true) -> void:
 	if upper:
 		upper.visible = true
 		_fade.tween_property(upper, "modulate:a", 1.0 if shown else 0.0, fade_seconds)
-	for item in outside:
-		if is_instance_valid(item):
-			_fade.tween_property(item, "modulate", dark, fade_seconds)
+	for item: CanvasItem in outside_to:
+		_fade.tween_property(item, "modulate", outside_to[item], fade_seconds)
 	for weather in _weather():
 		_fade.tween_property(weather, "shelter", 1.0 if below else 0.0, fade_seconds)
 	for sky in _sky():
@@ -164,6 +179,50 @@ func _show_deck(deck: Deck, animate: bool = true) -> void:
 		_fade.chain().tween_callback(upper.hide)
 	if lower and shown:
 		_fade.chain().tween_callback(lower.hide)
+	if not below:
+		_fade.chain().tween_callback(func() -> void: _lit.clear())
+
+# The modulate each thing outside goes to: into the dark going below
+# (remembering how it was, unless it is dark already), and back to how it was
+# coming up.
+func _outside_targets(below: bool) -> Dictionary:
+	var targets := {}
+	if below:
+		for item in _outside():
+			if not _lit.has(item):
+				_lit[item] = item.modulate
+			targets[item] = IN_THE_DARK
+	else:
+		for item in _lit:
+			if is_instance_valid(item):
+				targets[item] = _lit[item]
+	return targets
+
+# Everything in the world but the ship and him. Going up from the ship to the
+# world's root, every 2D node beside the way up: at sea the sea; moored, the
+# land's set, whoever went ashore (ShipChapter.to_world), the wildlife. The UI
+# is on its own CanvasLayers, so never here, and the DayNight is left alone.
+func _outside() -> Array[CanvasItem]:
+	var found: Array[CanvasItem] = []
+	for item in outside:
+		if is_instance_valid(item):
+			found.append(item)
+	var ship: Node = self
+	while ship and not ship is ShipSway:
+		ship = ship.get_parent()
+	if ship == null:
+		ship = get_parent()
+	var way_up: Node = ship
+	while way_up.get_parent() is CanvasItem:
+		for beside in way_up.get_parent().get_children():
+			if beside == way_up or not beside is Node2D or beside is CanvasModulate:
+				continue
+			if _player and (beside == _player or beside.is_ancestor_of(_player)):
+				continue
+			if beside not in found:
+				found.append(beside)
+		way_up = way_up.get_parent()
+	return found
 
 # The hold draws at z -1 under the upper deck (world.tscn), and he y-sorts
 # only with what shares his z, so below decks he goes down with it.

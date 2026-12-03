@@ -19,6 +19,8 @@ SOURCES = [
     os.path.join(PROJECT, "characters", "cast", "*", "*_credits.txt"),
     # Jacob's and Joseph's, kept beside the generator's .char files.
     os.path.join(os.path.dirname(PROJECT), "*_credits.txt"),
+    # Tools Nephi holds (the hoe), drawn over his sheet.
+    os.path.join(PROJECT, "world", "farming", "tools", "*_credits.txt"),
 ]
 OUTPUT = os.path.join(PROJECT, "menus", "credits_lpc.gd")
 

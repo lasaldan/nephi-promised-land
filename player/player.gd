@@ -38,6 +38,17 @@ const COLLECT_VOLUME_DB := -20.0
 var _collect_sound: AudioStreamPlayer
 var _obstacle: NavigationObstacle2D
 
+# The tool in his hands (HeldTool), apart from the backpack: the hoe. null
+# while his hands are free. hold_tool() and put_away_tool() change it.
+var held_tool: HeldTool = null
+signal held_tool_changed(tool: HeldTool)
+# Squares the watering can will still water (HeldTool.capacity when full).
+# It stays in the can while the can is laid down. Not saved.
+var water_left := 0
+signal water_changed(left: int)
+# The tool drawn over him (ToolLayers), following his frames.
+var _tool_layers: ToolLayers
+
 # Which of the ship's decks he is on (world/props/ship_stairs.gd). He only
 # collides with that deck's physics layer, on top of the world's. Off the
 # ship it makes no difference.
@@ -94,6 +105,7 @@ func _ready() -> void:
 	_obstacle.radius = 8.0
 	_obstacle.avoidance_enabled = true
 	add_child(_obstacle)
+	_tool_layers = ToolLayers.on($Sprite2D as Sprite2D)
 
 ## True while the player can walk and use things. The world hides the
 ## joystick when this has been false for a while.
@@ -161,6 +173,7 @@ func use() -> void:
 		return
 	var target := Interaction.nearest(get_tree(), global_position)
 	if target == null:
+		_use_held_tool()
 		return
 	if target.interact_kind() != "pickup":
 		target.interact(self)
@@ -178,9 +191,98 @@ func use() -> void:
 		if _items_added != added_before:
 			_collect_sound.play()
 
+# With nothing in reach, he works the ground under his feet (ToolUse): the
+# hoe tills it, seeds go into it. One work cycle, the work done partway
+# through it like a pickup. Walking off before then leaves the ground as it
+# was.
+func _use_held_tool() -> void:
+	var spot := ToolUse.target(get_tree(), self, global_position)
+	if spot == null:
+		return
+	_pending_use = spot
+	play_work()
+	await get_tree().create_timer(WORK_CYCLE_SECONDS * USE_TAKES_AT, false, true).timeout
+	if _pending_use != spot:
+		return
+	_pending_use = null
+	if is_instance_valid(spot) and spot.can_work(self, global_position):
+		spot.work(self, global_position)
+
 # One work cycle facing the way he stands. A walk cuts it short.
 func play_work(seconds: float = WORK_CYCLE_SECONDS) -> void:
 	_work_left = seconds
+
+# --- The tool in his hands ---
+
+# Takes the tool in hand. False while he already holds one.
+func hold_tool(tool: HeldTool) -> bool:
+	if tool == null or held_tool != null:
+		return false
+	held_tool = tool
+	_tool_layers.tool = tool
+	# Counted like an item into the pack, so use() plays the collect sound.
+	_items_added += 1
+	held_tool_changed.emit(held_tool)
+	return true
+
+# Hands free again. Returns the tool he was holding, or null.
+func put_away_tool() -> HeldTool:
+	var tool := held_tool
+	held_tool = null
+	_tool_layers.tool = null
+	if tool:
+		held_tool_changed.emit(null)
+	return tool
+
+func is_holding(tool_id: StringName) -> bool:
+	return held_tool != null and held_tool.id == tool_id
+
+# --- Water in the can ---
+
+# Fills the held tool to its capacity (the watering can at a WaterSource).
+func fill_water() -> void:
+	if held_tool and held_tool.capacity > 0:
+		water_left = held_tool.capacity
+		water_changed.emit(water_left)
+
+# One square's worth poured out. False with the can empty or not in hand.
+func use_water() -> bool:
+	if held_tool == null or held_tool.capacity <= 0 or water_left <= 0:
+		return false
+	water_left -= 1
+	water_changed.emit(water_left)
+	return true
+
+# --- Seeds in the pack ---
+
+# The crop of the seeds in his pack (InventoryItem.crop_id), or null.
+func seed_crop() -> Crop:
+	for item in inventory.items:
+		if item and item.crop_id != &"":
+			return Crop.find(item.crop_id)
+	return null
+
+func seed_count() -> int:
+	var count := 0
+	for item in inventory.items:
+		if item and item.crop_id != &"":
+			count += item.quantity
+	return count
+
+# One seed out of the pack, from the last slot's pile. False with none.
+func use_seed() -> bool:
+	for slot in range(inventory.items.size() - 1, -1, -1):
+		var item: InventoryItem = inventory.items[slot]
+		if item == null or item.crop_id == &"":
+			continue
+		item.quantity -= 1
+		if not item.stack_tints.is_empty():
+			item.stack_tints.pop_back()
+		if item.quantity <= 0:
+			inventory.items[slot] = null
+		SignalBus.player_inventory_change.emit()
+		return true
+	return false
 
 # The work cycle's rows by facing, and the frame where his arm reaches
 # furthest out.

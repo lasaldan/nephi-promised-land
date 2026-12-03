@@ -1,0 +1,9 @@
+* Watering Can (tool)
+
+  Textures (the ground picture and icons cut from them, the water drawn for this game)
+
+  Author(s) : bluecarrot16
+  License(s): OGA-BY 3.0+
+              CC-BY 4.0+
+              GPL 2.0+
+  Url(s)    : https://opengameart.org/content/lpc-hand-tools

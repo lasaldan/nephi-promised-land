@@ -9,7 +9,9 @@ extends ShipChapter
 # the beach, and the family go ashore: those on deck in turn along the deck
 # behind the rail and down the plank, the hold's people up the stairs after
 # them (the babies carried with them), and they gather on the sand looking
-# at the land. Then the camera comes in to Nephi, free to follow them.
+# at the land. Then the camera comes in to Nephi, free to follow them, and
+# the chapter ends when he finds the open ground inland for the fields
+# (land_planting).
 #
 # It runs on the ShipAtSea Set with the PromisedLand Set
 # (world/promised_land/promised_land.tscn, Chapters/PromisedLand) shown beside
@@ -22,6 +24,8 @@ extends ShipChapter
 # promised_land Set.
 
 const LAND := "promised_land"
+# The Settlement stage (world/promised_land/settlement.gd): the land untouched.
+const SETTLEMENT_STAGE := 0
 const MORNING := 9.5
 
 # In the PromisedLand's own tiles. Where the ship comes into view, east along
@@ -86,6 +90,11 @@ const BEACH_SPOTS: Array[Vector2] = [
 const SHIP_VIEW := Vector2(160, -10)
 const VIEW_ZOOM := 0.6
 
+# The open ground inland where the fields will go (the PromisedLand's
+# tiles), and how near (tiles) Nephi comes to it to end the chapter.
+const FIELDS := Vector2(5, -30)
+const FIELDS_REACH := 4.0
+
 const HELMSMAN := "ishmael_son_1"
 const HELM_SPOT := Vector2(520, 96)
 # Nephi at the north rail beside his wife.
@@ -124,7 +133,7 @@ func _init() -> void:
 	id = "land_arrival"
 	title = "The Promised Land"
 	starts_after = "ship_tidy"
-	ends_on = END_ON_HOLD
+	ends_on = END_ON_CUTSCENE
 	set_id = "ship_at_sea"
 
 func setup(w):
@@ -139,6 +148,8 @@ func setup(w):
 
 	# The land beside the ship, and the ship in the land's water.
 	land().activate()
+	# The land as they find it: no settlement yet (world/promised_land/settlement.gd).
+	Settlement.of(land()).show_stage(SETTLEMENT_STAGE)
 	sea().visible = false
 	ship().anchor = in_land(ARRIVAL_FROM)
 	WorldNavigation.rebuild_soon(world)
@@ -186,6 +197,14 @@ func play():
 	own.reset_smoothing()
 	camera().zoom = Vector2.ONE
 	enablePlayerControls()
+
+	# Free to look around, then inland to the open ground by the river for
+	# the fields (land_planting), and the screen goes dark for the next day.
+	world.setQuest("quest_find_field")
+	await waitForPlayerAt(land_tile(FIELDS), FIELDS_REACH)
+	world.setQuest("")
+	disablePlayerControls()
+	await fade_out_and_hold()
 
 # The gangplank slides out from under the north rail toward the beach,
 # fading in as it comes.
@@ -325,6 +344,10 @@ func camera() -> Camera2D:
 
 func sea() -> CanvasItem:
 	return world.get_node("Chapters/ShipAtSea/ParallaxSea") as CanvasItem
+
+# A place in the PromisedLand's tiles as tiles in the world.
+func land_tile(tiles: Vector2) -> Vector2:
+	return world.to_local(land().to_global(tiles * 32)) / 32.0
 
 # A place in the PromisedLand's tiles, as a ShipSway.anchor.
 func in_land(tiles: Vector2) -> Vector2:

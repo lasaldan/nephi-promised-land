@@ -1,0 +1,10 @@
+[gd_resource type="AtlasTexture" format=3]
+
+; The open seed sack on the use button while a press would sow
+; (FarmPlot.work_icon()). From containers.png, cell (10, 25).
+
+[ext_resource type="Texture2D" path="res://world/tilesets/containers.png" id="1_sheet"]
+
+[resource]
+atlas = ExtResource("1_sheet")
+region = Rect2(320, 800, 32, 32)
